@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundry:schema:operations-manifest:0.1",
+  "title": "FOUNDRY application operations manifest (0.1)",
+  "description": "Source-controlled description of ONE standalone application. Part one of the operations contract. It never contains secrets, host addresses or the deployed revision (a file cannot name the commit that contains it); build and deployed identity are part two, the deployment record. Anything not established is listed in 'unknowns', not guessed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "application", "repository", "components", "interfaces", "dependencies", "datastores", "schedules", "revision_attestation", "graph", "documentation", "diagnostics", "unknowns"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "owner", "data_classification", "model_egress"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string", "minLength": 1, "description": "Accountable role or team. No personal contact data." },
+        "data_classification": { "enum": ["public", "internal", "confidential", "restricted"] },
+        "model_egress": {
+          "enum": ["prohibited", "redacted_only", "permitted"],
+          "description": "Whether operational evidence from this application may be sent to an external model provider. Default for any new application is 'prohibited' until the data owner authorises otherwise."
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "default_branch"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$" },
+        "default_branch": { "type": "string" }
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "service_name", "source_paths", "health", "telemetry"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "kind": { "enum": ["web", "api", "worker", "scheduled_job", "library", "database", "static_site", "agent", "other"] },
+          "service_name": { "type": "string", "minLength": 1, "description": "OpenTelemetry service.name. Stable across releases." },
+          "source_paths": { "type": "array", "items": { "type": "string" } },
+          "health": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "type", "method", "expect"],
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "type": { "enum": ["liveness", "readiness", "functional"] },
+                "method": { "enum": ["http", "metric", "log_event", "command", "file"] },
+                "target": { "type": "string", "description": "Path, metric name or event code. Never a host address or credential." },
+                "expect": { "type": "string" },
+                "max_age_seconds": { "type": "integer", "minimum": 1, "description": "Freshness bound for functional evidence." }
+              },
+              "if": { "properties": { "type": { "const": "functional" } } },
+              "then": { "required": ["target", "max_age_seconds"] }
+            }
+          },
+          "telemetry": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["logs", "metrics", "traces"],
+            "properties": {
+              "logs": { "$ref": "#/$defs/signal" },
+              "metrics": { "$ref": "#/$defs/signal" },
+              "traces": { "$ref": "#/$defs/signal" }
+            }
+          }
+        }
+      }
+    },
+    "interfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provides", "consumes"],
+      "properties": {
+        "provides": { "type": "array", "items": { "$ref": "#/$defs/interface" } },
+        "consumes": { "type": "array", "items": { "$ref": "#/$defs/interface" } }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "criticality", "failure_behaviour"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "kind": { "enum": ["application", "external_service", "identity", "queue", "database", "storage", "runtime", "other"] },
+          "criticality": { "enum": ["required", "degraded_without", "optional"] },
+          "failure_behaviour": { "type": "string" },
+          "external_register_ref": { "type": "string" }
+        }
+      }
+    },
+    "datastores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "access", "shared"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "kind": { "type": "string" },
+          "access": { "enum": ["read", "write", "read_write"] },
+          "shared": { "type": "boolean" }
+        }
+      }
+    },
+    "schedules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "component", "cadence", "success_evidence"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "component": { "$ref": "#/$defs/id" },
+          "cadence": { "type": "string" },
+          "success_evidence": { "$ref": "#/$defs/id", "description": "id of a functional health definition" }
+        }
+      }
+    },
+    "revision_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "location"],
+      "properties": {
+        "method": { "enum": ["oci_image_label", "http_endpoint", "file", "package_metadata"] },
+        "location": { "type": "string" }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "snapshot_convention"],
+      "properties": {
+        "producer": { "type": "string" },
+        "snapshot_convention": { "type": "string", "description": "How to locate the snapshot and its provenance record for a revision. Never a committed graph file." }
+      }
+    },
+    "documentation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "path"],
+        "properties": {
+          "kind": { "enum": ["readme", "runbook", "recovery", "architecture", "security", "other"] },
+          "path": { "type": "string" }
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capabilities"],
+      "properties": {
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["logs.search", "metrics.query", "health.read", "deployment.read", "runtime_inventory.read", "graph.query", "source.read", "docs.read", "schedule_status.read", "datastore_status.read"] }
+        }
+      }
+    },
+    "unknowns": { "type": "array", "items": { "type": "string" } },
+    "extensions": { "type": "object" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,62}$" },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["implemented", "planned", "not_applicable"] },
+        "source": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "if": { "properties": { "status": { "const": "not_applicable" } } },
+      "then": { "required": ["reason"] },
+      "else": { "required": ["source"] }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_id", "protocol"],
+      "properties": {
+        "contract_id": { "type": "string", "pattern": "^[a-z][a-z0-9.:_-]{2,126}$", "description": "Matching provider and consumer use the same contract_id." },
+        "protocol": { "enum": ["http", "grpc", "queue", "file", "database", "library", "other"] },
+        "version": { "type": "string" },
+        "definition_path": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundry:schema:deployment-record:0.1",
+  "title": "FOUNDRY deployment record (0.1)",
+  "description": "Part two of the operations contract: what is actually running in one environment. Written by the release step, never committed into the source revision it identifies. Contains no secrets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "application_id",
+    "environment",
+    "deployed_utc",
+    "release_authority_ref",
+    "components"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "application_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,62}$"
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deployed_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "release_authority_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "component_id",
+          "repository",
+          "revision",
+          "build_identity",
+          "manifest_sha256",
+          "attestation",
+          "graph"
+        ],
+        "properties": {
+          "component_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,62}$"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+          },
+          "version": {
+            "type": "string"
+          },
+          "build_identity": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "attestation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "observed_revision",
+              "observed_utc",
+              "method"
+            ],
+            "properties": {
+              "observed_revision": {
+                "type": "string"
+              },
+              "observed_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          },
+          "graph": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "current",
+                  "stale",
+                  "failed",
+                  "missing"
+                ]
+              },
+              "producer_version": {
+                "type": "string"
+              },
+              "config_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "snapshot_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "semantic_extraction": {
+                "const": "NOT_PERFORMED"
+              }
+            },
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "current"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "producer_version",
+                "config_sha256",
+                "snapshot_sha256",
+                "semantic_extraction"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

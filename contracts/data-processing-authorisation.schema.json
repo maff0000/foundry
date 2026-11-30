@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundry:schema:data-processing-authorisation:0.1",
+  "title": "FOUNDRY data-processing authorisation",
+  "description": "A data owner's explicit permission for one provider to process stated data of one customer and environment. Absence of a record means prohibited.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "customer", "environment", "provider", "data_class", "data_scope", "redaction_required", "authorised_by_role", "evidence_ref", "granted_utc", "expires_utc"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "id": { "type": "string", "minLength": 1 },
+    "customer": { "type": "string", "minLength": 1, "not": { "enum": ["*", "all", "any"] } },
+    "environment": { "type": "string", "minLength": 1, "not": { "enum": ["*", "all", "any"] } },
+    "provider": { "type": "string", "minLength": 1, "not": { "enum": ["*", "all", "any"] } },
+    "data_class": { "enum": ["synthetic", "operational"] },
+    "data_scope": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "enum": ["logs", "metrics", "traces", "source", "graph", "documentation", "customer_information"] }
+    },
+    "redaction_required": { "type": "boolean" },
+    "authorised_by_role": { "const": "data_owner" },
+    "evidence_ref": { "type": "string", "minLength": 1 },
+    "granted_utc": { "type": "string", "format": "date-time" },
+    "expires_utc": { "type": "string", "format": "date-time" }
+  }
+}

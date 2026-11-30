@@ -55,6 +55,8 @@ Scope must be sufficient to identify what may change and what must not change. U
 - Independent Auditor, Tester and DevSecOps assessments, with scope, evidence expectations and reporting paths. The assurance sequence is Engineer → Auditor → Tester → DevSecOps. Each reviewer returns PASS or FAIL with reason, evidence and the identity of the candidate assessed. An assessment declared inapplicable requires an explicit evidence-based rationale and Architect approval before dispatch; it must not be silently skipped.
 - Relevant dependency restrictions and approvals, and the product's external-code register/provenance controls under the secure engineering standard. Do not approve new dependencies by implication.
 - Required evidence for acceptance, including test results, review findings, security assessment, changed paths and any unresolved limitations.
+- Observability acceptance criteria under [Observability by Design](observability-by-design.md): changed components, the signals that prove the change, the failing state to be demonstrated, and the [operations manifest](operations-contract.md) facts affected. A Work Order that changes no operable behaviour says so with its reason.
+- Required [codebase intelligence](codebase-intelligence.md) and infrastructure readiness evidence, any current exception, and its expiry.
 
 Verification must be proportionate to risk while meeting every explicit criterion. A failure, unavailable environment or incomplete required assessment is not a pass and cannot be hidden by aggregate status.
 
@@ -103,6 +105,8 @@ Before dispatching any Engineer or other delivery specialist, the PL MUST verify
 9. Applicable architectural, engineering, security, dependency and external-code requirements are identified, with required approvals present.
 10. Exact Issue and per-role log locations, writers/readers, reporting expectations and escalation routes are available and verified.
 11. No unresolved blocker prevents responsible execution, and required specialist execution state can be recorded by the PL.
+
+Where the project is bound by the [commissioning standard](commissioning.md), the PL also records codebase intelligence and infrastructure readiness. A missing, failed or stale capability is recorded rather than silently passed; safe authorised work may continue, but acceptance of whatever depends on it is held.
 
 If any gate fails, the PL records **BLOCKED**, identifies the failed condition and supporting evidence, and reports through the Orchestrator. The Architect resolves architectural ambiguity; Matt resolves product-authority decisions. Work may resume only after the relevant authority resolves the blocker and the entry conditions are re-verified. A PL cannot waive a gate, infer approval or dispatch around a failure.
 
