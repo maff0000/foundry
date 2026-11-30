@@ -58,6 +58,8 @@ Structural intelligence must earn its place. Each producer release is measured a
 
 Record file and symbol coverage; relationship accuracy by language and relationship type; known false positives and negatives; initial and rebuild time; resources; query usefulness; and, on identical representative tasks with and without graph access, task accuracy and model context consumed.
 
+These initial thresholds are proposed by judgement, not derived from sufficient measurement, and are revised at the first value checkpoint.
+
 | Measure | Minimum |
 | --- | --- |
 | Eligible files represented | 98%, every omission listed |

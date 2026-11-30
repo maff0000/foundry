@@ -50,6 +50,8 @@ A supported local-model path is part of the core design, not an option added lat
 
 A model that can chat is not thereby able to investigate. Each exact model, serving configuration and agent runtime is qualified on a synthetic fault set before it analyses operational data, and requalified when any of them changes.
 
+These initial thresholds are proposed by judgement; no model has yet been measured against them.
+
 | Measure | Minimum |
 | --- | --- |
 | Well-formed tool calls | 95% |

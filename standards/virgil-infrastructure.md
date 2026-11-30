@@ -50,7 +50,7 @@ A resource with a `virgil-` name that is not in the record is a conflict: report
 
 ## Directories
 
-Each environment has one dedicated, verified infrastructure root, recorded in its infrastructure record. The recommended Linux default is `/srv/virgil/`, used only after filesystem, capacity and permission boundaries are verified.
+Each environment has one dedicated infrastructure root, named for VIRGIL, recorded in its infrastructure record and used only after filesystem, capacity and permission boundaries are verified. FOUNDRY fixes no absolute path.
 
 ```text
 <infrastructure-root>/
