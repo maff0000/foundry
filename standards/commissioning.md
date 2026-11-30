@@ -17,7 +17,7 @@ Every applicable item has an evidence-backed state. Unmet, unassessed, excepted 
 ## New project
 
 1. Establish the project records required by [project scaffolding](project-scaffolding.md).
-2. Discover read-only: host, repository and shared infrastructure.
+2. Establish the [authorised host record](build-host-governance.md), then discover read-only: host, repository and shared infrastructure.
 3. One plan lists every change, its authority and its reversal.
 4. Apply approved changes and verify them.
 5. Establish mandatory foundations before normal implementation. A foundation that needs source or a runtime that does not exist yet is `AWAITING_SOURCE`; the first candidate that creates it cannot be accepted until it is `VERIFIED`.
@@ -30,9 +30,11 @@ Every applicable item has an evidence-backed state. Unmet, unassessed, excepted 
 3. Observability gaps become prioritised backlog proposals in the product's repository. No rewrite for uniformity.
 4. Where authority is missing, prepare one bounded onboarding package listing every item, risk and reversal.
 
+**No indefinite exemption.** Every existing project receives an explicit onboarding assessment. Until it has one, it carries an Architect-approved assessment due date, set no later than the first delivery after an accepted engine release provides the capability; the Architect may approve a later date with a recorded reason. A project with neither is reported as `NOT_ASSESSED — ONBOARDING REQUIRED` in every delivery record. After the due date, acceptance of work that depends on the capability needs an unexpired Architect exception.
+
 ## Shared infrastructure
 
-Per environment, under the [VIRGIL infrastructure standard](virgil-infrastructure.md): discover, propose the minimum installation, obtain a grant, install, verify independently, then reuse. Report a missing capability together with the proposal that closes it.
+Per environment, on a host holding the `shared_infrastructure` class, under the [VIRGIL infrastructure standard](virgil-infrastructure.md): discover, propose the minimum installation, obtain a grant, install, verify independently, then reuse. Report a missing capability together with the proposal that closes it.
 
 ## Delivery-start readiness
 

@@ -85,7 +85,7 @@ OFR = {
 
 
 INFRA = {
-    "schema_version": "0.1", "environment_id": "sample-test", "customer_scope": "sample-customer",
+    "schema_version": "0.2", "environment_id": "sample-test", "customer_scope": "sample-customer", "host_ref": "infra-a",
     "assessed_utc": "2026-01-01T00:00:00Z", "search_scope": "all containers, networks and volumes on the fixture host",
     "infrastructure_root": "/example/virgil", "bundle_digest": "sha256:" + SHA256,
     "installation_grant_ref": "grant record",
@@ -97,6 +97,37 @@ INFRA = {
          "state": "healthy", "action": "reused", "version": "0", "functional_evidence_ref": "marker round trip",
          "reuse_approval_ref": "approval record"}],
 }
+
+HOSTS = {
+    "schema_version": "0.1", "project_id": "sample-orders", "record_version": 1,
+    "approved_by_role": "product_owner", "approval_ref": "approval record",
+    "hosts": [
+        {"host_ref": "build-a", "identity": {"hostname": "build-a.example", "machine_id_sha256": SHA256},
+         "classes": ["development", "testing"], "class_approval_ref": "approval record"},
+        {"host_ref": "model-a", "identity": {"hostname": "model-a.example", "machine_id_sha256": "c" * 64},
+         "classes": ["inference"], "class_approval_ref": "approval record"}],
+    "activities": {"develop": "build-a", "build": "build-a", "test": "build-a", "inference": "model-a"},
+}
+
+REQUIRED_CLASS = {"develop": "development", "build": "development", "index": "development", "test": "testing",
+                  "infrastructure": "shared_infrastructure", "inference": "inference", "run": "application_runtime",
+                  "production": "production"}
+
+
+def host_decision(record, activity, observed, record_version):
+    """Reference semantics of the build-host standard for the examples below. This enforces nothing."""
+    if record is None or record.get("record_version") != record_version:
+        return "BLOCKED: no record of the version named by the Work Order"
+    ref = record["activities"].get(activity)
+    host = next((h for h in record["hosts"] if h["host_ref"] == ref), None)
+    if host is None:
+        return "BLOCKED: no designated host"
+    if observed != host["identity"]:
+        return "BLOCKED: executing machine is not the designated host"
+    if REQUIRED_CLASS.get(activity) not in host["classes"]:
+        return "BLOCKED: designated host lacks the required class"
+    return "ALLOWED"
+
 
 DATA_AUTHORITY = {
     "schema_version": "0.1", "id": "DPA-sample-001", "customer": "sample-customer", "environment": "test",
@@ -153,7 +184,16 @@ CASES = {
         "foreign conflict reused": (["services", 0, "state"], "conflict"),
         "external reuse without approval": (["services", 1, "reuse_approval_ref"], DELETE),
         "external service provisioned": (["services", 1, "action"], "provisioned"),
-        "discovery scope unstated": (["search_scope"], DELETE)}),
+        "discovery scope unstated": (["search_scope"], DELETE),
+        "installation host unstated": (["host_ref"], DELETE)}),
+    "host-record.schema.json": (HOSTS, {
+        "unknown host class": (["hosts", 0, "classes"], ["general_purpose"]),
+        "host with no class": (["hosts", 0, "classes"], []),
+        "identity by name only": (["hosts", 0, "identity", "machine_id_sha256"], DELETE),
+        "approval by an agent role": (["approved_by_role"], "orchestrator"),
+        "class without approval": (["hosts", 0, "class_approval_ref"], DELETE),
+        "unknown activity": (["activities", "experiment"], "build-a"),
+        "record without version": (["record_version"], DELETE)}),
     "data-processing-authorisation.schema.json": (DATA_AUTHORITY, {
         "blanket provider": (["provider"], "any"),
         "blanket customer": (["customer"], "*"),
@@ -172,6 +212,28 @@ for name, (good, bad) in CASES.items():
         rejected = not validator.is_valid(change(good, path, value))
         print(f"{'PASS' if rejected else 'FAIL'}  {name}: rejects {label}")
         failed += not rejected
+
+BUILD = HOSTS["hosts"][0]["identity"]
+MODEL = HOSTS["hosts"][1]["identity"]
+INFERENCE_BUILD = change(HOSTS, ["activities", "build"], "model-a")
+DECISIONS = {
+    "designated host builds": (HOSTS, "build", BUILD, 1, True),
+    "designated host tests": (HOSTS, "test", BUILD, 1, True),
+    "different host refused": (HOSTS, "build", MODEL, 1, False),
+    "same name, different machine refused": (HOSTS, "build", dict(BUILD, machine_id_sha256="d" * 64), 1, False),
+    "same machine, different name refused": (HOSTS, "build", dict(BUILD, hostname="other.example"), 1, False),
+    "inference host designated to build refused": (INFERENCE_BUILD, "build", MODEL, 1, False),
+    "activity without a designated host refused": (HOSTS, "index", BUILD, 1, False),
+    "unknown activity refused": (HOSTS, "experiment", BUILD, 1, False),
+    "missing record refused": (None, "build", BUILD, 1, False),
+    "stale record version refused": (HOSTS, "build", BUILD, 2, False),
+    "no fallback when the designated host is not this one": (change(HOSTS, ["hosts", 1, "classes"], ["inference", "development"]), "build", MODEL, 1, False),
+}
+for label, (record, activity, observed, version, allowed) in DECISIONS.items():
+    result = host_decision(record, activity, observed, version)
+    ok = (result == "ALLOWED") is allowed
+    print(f"{'PASS' if ok else 'FAIL'}  host decision: {label} ({result})")
+    failed += not ok
 
 checklist = json.loads((HERE / "commissioning-checklist.json").read_text())
 ids = [i["id"] for i in checklist["items"]]
