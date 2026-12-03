@@ -31,7 +31,7 @@ Read in this order:
 3. [Governance](GOVERNANCE.md) for responsibilities and decision authority.
 4. [Framework decisions](DECISIONS.md) for agreed doctrine and deferred design.
 5. [Stage 1 — Product Initiation & Discovery](stages/01-product-discovery.md) for the currently defined process.
-6. [Product record standard](standards/product-records.md) for authoritative project records and approval provenance.
+6. [Product record standard](standards/product-records.md) for authoritative project records and approval provenance, and the [project continuity standard](standards/project-continuity.md): Git and GitHub are the only project memory.
 7. [Secure engineering standard](standards/secure-engineering.md) for foundational engineering quality and Security by Design requirements.
 8. [Security by Design skill reference](skills/security-by-design.md) for applicable agent competence, without additional authority or a runtime loading mechanism.
 9. [Project scaffolding standard](standards/project-scaffolding.md) for project-specific initiation records and infrastructure discovery.

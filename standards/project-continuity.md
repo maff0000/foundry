@@ -1,0 +1,41 @@
+# Project continuity — Git and GitHub are the record
+
+**Status: Amendment 009 candidate (FND-068, FND-069); binds on Architect acceptance, Product Owner approval and merge.** Direction: the Product Owner, 3 December 2026 — all project memory is in Git and GitHub, the single source of truth and record.
+
+## Rule
+
+Git and GitHub are the **sole durable, authoritative record** of a project's state, approvals, handovers and evidence. A fresh Orchestrator, Project Lead or Architect session must be able to recover the whole active project from them alone.
+
+The following are **not required and not authorised as a dependency** of any FOUNDRY project or of the Orchestrator role: a separate durable project-memory database or agent-memory service, a key-value or messaging service holding project state, a local notes or index file needed to start, or hidden history that exists only in a session. A local Git clone is a cache of GitHub, never an independent authority.
+
+Existing services that other consumers use are outside this standard. They are neither removed by it nor relied on by a FOUNDRY project.
+
+## Where each kind of fact lives
+
+| Fact | Record |
+| --- | --- |
+| Approvals, decisions, Work Orders, exact versions, evidence, handovers | The project repository, its Issues and pull requests, immutable commits |
+| Restricted evidence, host identity, credentials' labels and scopes, private findings | A restricted GitHub repository named in the project's initiation record. Never secrets, never customer data in a public repository |
+| Current state for the next session | The project's **continuity record** (below) |
+| Transient execution context; protected temporary logs and ledgers | Allowed during a run. Material state and counters are reconciled into an authorised GitHub record before a handover or the end of a session |
+
+## Continuity record
+
+One file per project, in the project repository or, where it holds restricted material, in the restricted repository, linked from the project's initiation record. It is a pointer and summary, never an approval: it cites the exact Issue, pull request or commit that carries each authority. Updated at every material change and before any handover, with the UTC time and the GitHub revisions checked. It states:
+
+1. project identifier, canonical repositories and the default-branch revision last verified;
+2. current Orchestrator owner and host, or `UNKNOWN`; any observer;
+3. approved Work Orders by exact version, state, and in-flight dispatches or Project Lead runs with their identifiers;
+4. cumulative execution counters and limits per Work Order and role, or the exact evidence record that holds them;
+5. unresolved decisions and who decides each;
+6. blockers, each with affected activity, evidence and required resolution;
+7. the next authorised gate;
+8. the evidence records, by link.
+
+## Fresh-session recovery test
+
+Required before a host adoption of the Orchestrator role is accepted, and after any change to this standard. A new session with only the approved role file, the router and scoped GitHub access, no connection to any memory service and no imported local project memory, recovers the project, the current main, approvals, exact Work Order, counters, current owner, blockers and next gate, and a reviewer compares the answers with GitHub. Where GitHub is unreachable or an authority is unknown, the session reports `BLOCKED` or `UNKNOWN`; it does not invent state or repeat a dispatch. The test also shows that no memory-service call was made and no local memory file was read.
+
+## Relationship to other records
+
+Local copies of the approved role file and the router are **verified copies** compared with their GitHub blobs, not memory. Superseded by this standard: the local project index and working-notes workflow of earlier versions of `ROGUE.md` and `delivery/rogue-host-bootstrap.md`, and the local project-memory provisions of the unapproved proposal in Issue #2. Historical text is preserved; it is not an active requirement.
