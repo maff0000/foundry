@@ -3,7 +3,7 @@
 **Status: FOUNDRY canonical Rogue operating role, approved by Matt and CGPT for framework adoption on 2026-11-15; effective when merged into FOUNDRY main.** This defines responsibilities and evidence gates, not blanket permission to install software, modify hosts, dispatch WOs or merge product code.
 **Prepared:** 2026-11-15 by CGPT Architect.
 **Revised:** 2026-11-19 — the Architect is a portable role and is no longer named (FND-046); development-host delivery identity added in section H (FND-047).
-**Revised (candidate, binds on approval and merge):** 2026-12-03 — project memory is Git and GitHub only (FND-068); the local project index and working notes are removed from boot (sections 2–4, 6, A2, A3, F; Amendment 009).
+**Revised:** 2026-12-03 (Amendment 009, in force from its adoption) — project memory is Git and GitHub only (FND-068); the local project index and working notes are removed from boot (sections 2–4, 6, A2, A3, F; Amendment 009).
 **Revised (candidate, binds on approval and merge):** 2026-11-30 — infrastructure and codebase intelligence commissioning added in section A4; VIRGIL separation recorded (Amendment 007).
 **Home:** maff0000/foundry, subject to FOUNDRY approval provenance.
 **Applies to:** Matt's Rogue implementation of the portable FOUNDRY Orchestrator role. This file is designed to be copied verbatim to a separately approved private Rogue home on an actual host. Host-specific values and private records never belong in this public framework repository.

@@ -131,9 +131,9 @@ Proposed under OCIP-001 on the Product Owner's direction of 30 November 2026. In
 | FND-066 | Every existing project receives an explicit onboarding assessment or carries an Architect-approved due date. This conditions FND-062: no project is silently exempt indefinitely. |
 | FND-067 | Supersedes the part of FND-045 that reserves engine and framework installation paths on a named host. Installation paths are recorded per host in the authorised host record; a host receives an installation only when its approved classes require one. The rest of FND-045 stands. |
 
-## Amendment 009 — Git-only project continuity (PROPOSED)
+## Amendment 009 — Git-only project continuity
 
-Proposed under OCIP-001 on the Product Owner's direction of 3 December 2026. In force only when approved at an exact version and adopted.
+Originated under OCIP-001 on the Product Owner's direction of 3 December 2026; in force from approval at an exact version and adoption.
 
 | ID | Decision |
 | --- | --- |

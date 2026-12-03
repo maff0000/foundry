@@ -1,6 +1,6 @@
 # Project continuity — Git and GitHub are the record
 
-**Status: Amendment 009 candidate (FND-068, FND-069); binds on Architect acceptance, Product Owner approval and merge.** Direction: the Product Owner, 3 December 2026 — all project memory is in Git and GitHub, the single source of truth and record.
+**Amendment 009 (FND-068, FND-069); in force from Architect acceptance, Product Owner approval and merge, as recorded in DECISIONS.md.** Direction: the Product Owner, 3 December 2026 — all project memory is in Git and GitHub, the single source of truth and record.
 
 ## Rule
 
@@ -34,7 +34,7 @@ One per project, written by the Orchestrator. Where its content is safe for the 
 
 ## Counters and ledgers
 
-A Project Lead's ledger is authoritative **during a run**. The Orchestrator reads the ledger and records the counters in the continuity record at each dispatch boundary and before any handover; the Project Lead's own publication into the Work Order's evidence at delivery is unchanged. Counters that are not reconciled are `UNKNOWN`: recovery reports them as such and the Orchestrator dispatches no further specialist execution until they are reconciled. A new Work Order version never resets them.
+A Project Lead's ledger is authoritative **during a run**. The Orchestrator records in the continuity record the counters it can lawfully observe — the Project Lead's returned result and the ledger copy committed with the delivery record — at each dispatch boundary and before any handover; it does not read or copy the Project Lead's private state directory. The Project Lead's own publication into the Work Order's evidence at delivery is unchanged. Counters that cannot be observed or reconciled are `UNKNOWN`: recovery reports them as such and the Orchestrator dispatches no further specialist execution until the Project Lead's result or the Product Owner's record settles them. A new Work Order version never resets them.
 
 ## Fresh-session recovery test
 
