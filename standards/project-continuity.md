@@ -34,7 +34,7 @@ One per project, written by the Orchestrator. Where its content is safe for the 
 
 ## Counters and ledgers
 
-A Project Lead's ledger is authoritative **during a run**. The Orchestrator records in the continuity record the counters it can lawfully observe — the Project Lead's returned result and the ledger copy committed with the delivery record — at each dispatch boundary and before any handover; it does not read or copy the Project Lead's private state directory. The Project Lead's own publication into the Work Order's evidence at delivery is unchanged. Counters that cannot be observed or reconciled are `UNKNOWN`: recovery reports them as such and the Orchestrator dispatches no further specialist execution until the Project Lead's result or the Product Owner's record settles them. A new Work Order version never resets them.
+A Project Lead's ledger is authoritative **during a run**. The Orchestrator records in the continuity record the counters it can lawfully observe — the Project Lead's returned result and the ledger copy committed with the delivery record — when a Project Lead run returns and before any handover (mid-run counters are not observable and are `UNKNOWN`), after the Project Lead has pushed; it does not read or copy the Project Lead's private state directory. The Project Lead's own publication into the Work Order's evidence at delivery is unchanged. Counters that cannot be observed or reconciled are `UNKNOWN`: recovery reports them as such and the Orchestrator dispatches no further specialist execution until the Project Lead's result or the Product Owner's record settles them. A new Work Order version never resets them.
 
 ## Fresh-session recovery test
 
