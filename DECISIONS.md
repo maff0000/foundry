@@ -119,6 +119,18 @@ Based on Matt's decisions and the Architect's rulings of 30 November 2026 on pro
 
 No earlier delivery protection is removed or relaxed. This amendment supersedes the deferral of schema and checklist definitions only to the extent of the standards and contracts it adds; their enforcement remains unimplemented until separately delivered and accepted.
 
+## Amendment 008 — build-host governance (PROPOSED)
+
+Proposed under OCIP-001 on the Product Owner's direction of 30 November 2026. In force only when approved at an exact version and adopted.
+
+| ID | Decision |
+| --- | --- |
+| FND-063 | A project's authorised host record, approved by the Product Owner, states which host performs each activity, how it is identified and which capability classes it holds. No class is assumed. |
+| FND-064 | The classes are development, testing, inference, shared infrastructure, application runtime and production. An inference host has no engineering role unless one is separately recorded. |
+| FND-065 | Host identity and class are verified on the executing machine before dispatch, build and test. Any mismatch fails closed without override. Work is never relocated without a new approval. |
+| FND-066 | Every existing project receives an explicit onboarding assessment or carries an Architect-approved due date. This conditions FND-062: no project is silently exempt indefinitely. |
+| FND-067 | Supersedes the part of FND-045 that reserves engine and framework installation paths on a named host. Installation paths are recorded per host in the authorised host record; a host receives an installation only when its approved classes require one. The rest of FND-045 stands. |
+
 ## Deferred framework design
 
 The following are intentionally undecided mechanisms, not permission to invent defaults:

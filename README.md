@@ -39,7 +39,8 @@ Read in this order:
 11. [Work Order contract](standards/work-order-contract.md) for required delivery authorization content, provenance and entry gates.
 12. [Observability by Design](standards/observability-by-design.md) and the [operations contract](standards/operations-contract.md).
 13. [Commissioning](standards/commissioning.md), [codebase intelligence](standards/codebase-intelligence.md) and [VIRGIL infrastructure](standards/virgil-infrastructure.md).
-14. For operations: [VIRGIL.md](VIRGIL.md), [Operational Fault Reports](standards/operational-fault-report.md) and [estate commissioning](standards/estate-commissioning.md).
+14. [Build-host governance](standards/build-host-governance.md).
+15. For operations: [VIRGIL.md](VIRGIL.md), [Operational Fault Reports](standards/operational-fault-report.md) and [estate commissioning](standards/estate-commissioning.md).
 
 A fresh session receiving “You are the Project Architect. Align yourself to FOUNDRY” should use this reading to understand responsibilities, authority, established processes, standards, conventions and deferred design. It should independently determine the sensible next activity from context, including when clarification or escalation is necessary. There is no mandatory conversational script. If project context is missing, the Architect may establish whether Matt wants to initiate a new product or review an existing one; ask only when the route is genuinely unclear.
 

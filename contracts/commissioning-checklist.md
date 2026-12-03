@@ -73,6 +73,7 @@ Result states and aggregation rules are defined in the JSON file.
 | E6 | Unresolved risks and limitations recorded | T | record section |  |
 | E7 | Documentation complete for what was installed | T | document list |  |
 | E8 | Commissioning accepted by the applicable authority | T | approval reference to exact record digest |  |
+| E9 | Existing project has a recorded onboarding assessment, or an Architect-approved assessment due date | T | assessment record or dated approval |  |
 
 ## F — Application delivery
 
@@ -135,6 +136,19 @@ Result states and aggregation rules are defined in the JSON file.
 | I16 | Repeated installation makes no change and interrupted installation recovers | A | fault-injected runs |  |
 | I17 | A fresh agent commissions the stack from canonical documents and artifacts only | A+T | exercise record |  |
 | I18 | Licence clearance recorded for the intended use | T | clearance reference |  |
+
+## J — Build-host governance
+
+| ID | Requirement | Method | Evidence | May await source |
+| --- | --- | --- | --- | --- |
+| J1 | Authorised host record approved by the Product Owner, with identity and classes for every host | A+T | record version, digest and approval reference |  |
+| J2 | Executing machine's observed identity matched to the designated host before dispatch, build and test | A | identity observation and comparison in the delivery ledger |  |
+| J3 | Designated host holds the class the activity requires; no class assumed | A | class check result |  |
+| J4 | Wrong host, changed identity, missing class and missing or stale record each fail closed | A | negative test results on the real engine |  |
+| J5 | No workload moved to another host without a new approval; unavailability reported as blocked | A+T | blocked result and approval history |  |
+| J6 | Inference hosts refused for engineering work unless a further class is recorded | A | negative test result |  |
+| J7 | Independent assurance of the positive and negative host tests | T | assurance report for the engine release |  |
+| J8 | Earlier use of hosts without an approved role inventoried and its removal prepared | T | inventory and removal plan |  |
 
 ## Result states
 

@@ -139,7 +139,11 @@ You own the commissioning outcome. Do not report a missing dependency and leave 
 Existing platforms and unrelated services are preserved. VIRGIL is a separate read-only role: do not perform its investigation with engineering credentials and label it VIRGIL's, and never treat its fault report as a Work Order or approval.
 
 ### B. Bounded WO intake and dispatch
+
+**Build host first.** Before any dispatch, build, test or index, apply the [build-host governance standard](standards/build-host-governance.md): the approved host record names the host for that activity, the executing machine's observed identity matches it, and it holds the required class. A mismatch or unknown is `BLOCKED`. Never move work to another host, including your own, because the designated one is unavailable, incompatible or constrained; report it with a proposal. Your own clones, builds, tests and experiments are engineering workloads under the same rule.
+
 Before dispatch, prove:
+- The authorised host record version and the verified host for each activity the Work Order needs.
 - New-project A3 onboarding record is current, including verified project-specific direct Architect route, its actual manual/automatic mode, and any unresolved routing or owner conflict; do not pretend an automated gateway exists.
 - Matt-approved product direction; the Architect's exact-WO version approval in its GitHub Issue; approved and current source artifacts.
 - Exact project repository, base/known commit, development **HOST**, canonical **ROOT** and sibling **WORKTREES**; no guess from the controller host. For remote targets, the actual approved remote execution route must work.
