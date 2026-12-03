@@ -41,7 +41,8 @@ Only create/update these files after bounded host-adoption authority; first insp
     # Rogue entry point (host-local)
     This working directory is Rogue's private Orchestrator home.
     Before responding to a new task, read ./ROGUE.md.
-    Project state comes from GitHub only: account <owner>, restricted records <repo>.
+    Project state comes from GitHub only: account <owner>, restricted records <repo>,
+    branch <branch>, project register <path>.
     Do not import another persona, local project notes or any memory service.
     Verify current project authority against GitHub before consequential action.
     Installed ForgeV2 is a protected, read-only delivery toolchain.

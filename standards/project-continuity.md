@@ -8,7 +8,7 @@ Git and GitHub are the **sole durable, authoritative record** of a project's sta
 
 The following are **not required and not authorised as a dependency** of any FOUNDRY project or of the Orchestrator role: a separate durable project-memory database or agent-memory service, a key-value or messaging service holding project state, a local notes or index file needed to start, or hidden history that exists only in a session. A local Git clone is a cache of GitHub, never an independent authority.
 
-Existing services that other consumers use are outside this standard. They are neither removed by it nor relied on by a FOUNDRY project.
+This standard governs project governance state: approvals, decisions, handovers, evidence and counters. It does not restrict a product's own runtime data or an approved communications service, provided neither is the record of project authority. Existing services that other consumers use are outside it; they are neither removed by it nor relied on by a FOUNDRY project.
 
 ## Where each kind of fact lives
 
@@ -21,7 +21,7 @@ Existing services that other consumers use are outside this standard. They are n
 
 ## Continuity record
 
-One file per project, in the project repository or, where it holds restricted material, in the restricted repository, linked from the project's initiation record. It is a pointer and summary, never an approval: it cites the exact Issue, pull request or commit that carries each authority. Updated at every material change and before any handover, with the UTC time and the GitHub revisions checked. It states:
+One per project, written by the Orchestrator. Where its content is safe for the project repository it is a pinned **continuity Issue** there, appended to by comment (the latest comment supersedes earlier ones); where it holds restricted material it is a file in the restricted records repository. The Orchestrator writes it with a credential limited to that Issue tracker or that restricted repository, never to source code in a product repository (ROGUE.md A2). **Locating it:** the router names the restricted records repository, its branch and the **project register**, a file listing each project with its public programme record, canonical repositories and continuity record; the project's initiation record links the same record. It is a pointer and summary, never an approval: it cites the exact Issue, pull request or commit that carries each authority. Updated at every material change and before any handover, with the UTC time and the GitHub revisions checked. It states:
 
 1. project identifier, canonical repositories and the default-branch revision last verified;
 2. current Orchestrator owner and host, or `UNKNOWN`; any observer;
@@ -31,6 +31,10 @@ One file per project, in the project repository or, where it holds restricted ma
 6. blockers, each with affected activity, evidence and required resolution;
 7. the next authorised gate;
 8. the evidence records, by link.
+
+## Counters and ledgers
+
+A Project Lead's ledger is authoritative **during a run**. Its counters are published into the Work Order's evidence in GitHub at every dispatch boundary and before any handover. Counters that are not reconciled are `UNKNOWN`: recovery reports them as such and no further specialist execution is dispatched until they are reconciled. A new Work Order version never resets them.
 
 ## Fresh-session recovery test
 
