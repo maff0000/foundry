@@ -37,7 +37,7 @@ The PIM records, as applicable:
 - Initiation Issue URL or explicit authority for the assigned PL to create it as its first action, before substantive scaffolding; reporting and escalation boundaries.
 - Review evidence and exit/acceptance criteria, including Matt's product decisions and Architect acceptance. No self-approval, inferred approval or automatic merge.
 
-The PIM is a traceable initiation snapshot. Preserve it in GitHub and the verified development copy with identical governed contents. Living product authority remains in the approved Product Vision, Product Backlog, decisions and subsequent approved amendments. PIM contents must be reconstructable from evidence and approved discussion.
+The PIM is a traceable initiation snapshot. It links the project's continuity record and names the restricted records repository ([project continuity](project-continuity.md)). Preserve it in GitHub and the verified development copy with identical governed contents. Living product authority remains in the approved Product Vision, Product Backlog, decisions and subsequent approved amendments. PIM contents must be reconstructable from evidence and approved discussion.
 
 ## Workspace topology and safety
 

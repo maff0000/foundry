@@ -31,7 +31,7 @@ Read in this order:
 3. [Governance](GOVERNANCE.md) for responsibilities and decision authority.
 4. [Framework decisions](DECISIONS.md) for agreed doctrine and deferred design.
 5. [Stage 1 — Product Initiation & Discovery](stages/01-product-discovery.md) for the currently defined process.
-6. [Product record standard](standards/product-records.md) for authoritative project records and approval provenance.
+6. [Product record standard](standards/product-records.md) for authoritative project records and approval provenance, and the [project continuity standard](standards/project-continuity.md): Git and GitHub are the only project memory.
 7. [Secure engineering standard](standards/secure-engineering.md) for foundational engineering quality and Security by Design requirements.
 8. [Security by Design skill reference](skills/security-by-design.md) for applicable agent competence, without additional authority or a runtime loading mechanism.
 9. [Project scaffolding standard](standards/project-scaffolding.md) for project-specific initiation records and infrastructure discovery.
@@ -65,6 +65,8 @@ The optional [FORGE v2 target reference](references/forge-v2-target.md) records 
 Engineering quality and Security by Design apply from initiation under the secure engineering standard.
 
 Amendment 007 adds operational intelligence from inception: observability, codebase intelligence, evidenced commissioning, shared operations infrastructure and the read-only VIRGIL role, with their [machine-readable contracts](contracts/). These are adopted obligations and boundaries, not evidence that ForgeV2 or VIRGIL implements them; each binds a project only from commissioning under an accepted release that provides the capability.
+
+Amendment 009 makes Git and GitHub the only project memory: the Orchestrator keeps no local project index or notes and recovers each project from its continuity record ([standard](standards/project-continuity.md)).
 
 Agreed downstream principles are recorded in [DECISIONS.md](DECISIONS.md), but later stages are not designed. The Work Order contract defines required authorization content and pre-dispatch checks; Forge delivery-cycle mechanics, ANVIL integration, token/cost/time budgets, retry enforcement, audit protocols, PR/merge lifecycle, communication transport and scheduling, automated enforcement and detailed stop conditions remain deferred. The optional ForgeV2 reference records agreed target behavior without claiming implementation. Infrastructure values remain project-specific and must be verified; no host or absolute path is fixed globally. A conditional Linux `main/` and `worktrees/` topology is documented under the verified root. After Stage 1, identify the next applicable process; if none is defined, report the framework gap for architectural resolution.
 

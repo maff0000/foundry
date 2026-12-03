@@ -131,6 +131,15 @@ Proposed under OCIP-001 on the Product Owner's direction of 30 November 2026. In
 | FND-066 | Every existing project receives an explicit onboarding assessment or carries an Architect-approved due date. This conditions FND-062: no project is silently exempt indefinitely. |
 | FND-067 | Supersedes the part of FND-045 that reserves engine and framework installation paths on a named host. Installation paths are recorded per host in the authorised host record; a host receives an installation only when its approved classes require one. The rest of FND-045 stands. |
 
+## Amendment 009 — Git-only project continuity
+
+Originated under OCIP-001 on the Product Owner's direction of 3 December 2026; in force from approval at an exact version and adoption.
+
+| ID | Decision |
+| --- | --- |
+| FND-068 | Git and GitHub are the sole durable, authoritative record of project state, approvals, handovers and evidence (Product Owner direction, 3 December 2026). No memory service, key-value store, local project index or notes file is a required dependency of the Orchestrator role, ForgeV2 or any project. Local Git clones and verified copies of the role file and router are caches, not authority. Transient execution context and protected temporary logs and ledgers are permitted and are reconciled into authorised GitHub records before handover. Supersedes the local project-memory workflow of `ROGUE.md` sections 3 and 4, the local-memory provisions of `delivery/rogue-host-bootstrap.md` and records the unapproved Issue #2 proposal as not adopted as to project memory. Architect-side journal, memory-library and durable-inbox proposals in Issue #4 are outside this decision; if one is adopted it must keep Git and GitHub as the record. Specified in `standards/project-continuity.md`. |
+| FND-069 | Acceptance of an Orchestrator host adoption includes the fresh-session recovery test of the project continuity standard: with no memory service and no imported local project memory, the session recovers the project from GitHub, or reports `BLOCKED`/`UNKNOWN` and invents nothing. |
+
 ## Deferred framework design
 
 The following are intentionally undecided mechanisms, not permission to invent defaults:
