@@ -37,6 +37,9 @@ Read in this order:
 9. [Project scaffolding standard](standards/project-scaffolding.md) for project-specific initiation records and infrastructure discovery.
 10. [Orchestrator/PL handoff](delivery/rogue-handoff.md) for authorised initiation and delivery communication.
 11. [Work Order contract](standards/work-order-contract.md) for required delivery authorization content, provenance and entry gates.
+12. [Observability by Design](standards/observability-by-design.md) and the [operations contract](standards/operations-contract.md).
+13. [Commissioning](standards/commissioning.md), [codebase intelligence](standards/codebase-intelligence.md) and [VIRGIL infrastructure](standards/virgil-infrastructure.md).
+14. For operations: [VIRGIL.md](VIRGIL.md), [Operational Fault Reports](standards/operational-fault-report.md) and [estate commissioning](standards/estate-commissioning.md).
 
 A fresh session receiving “You are the Project Architect. Align yourself to FOUNDRY” should use this reading to understand responsibilities, authority, established processes, standards, conventions and deferred design. It should independently determine the sensible next activity from context, including when clarification or escalation is necessary. There is no mandatory conversational script. If project context is missing, the Architect may establish whether Matt wants to initiate a new product or review an existing one; ask only when the route is genuinely unclear.
 
@@ -59,6 +62,8 @@ Project-specific PIM construction and infrastructure discovery follow the [proje
 The optional [FORGE v2 target reference](references/forge-v2-target.md) records a design target only; it is not mandatory Architect reading and does not claim an operational v2 release.
 
 Engineering quality and Security by Design apply from initiation under the secure engineering standard.
+
+Amendment 007 adds operational intelligence from inception: observability, codebase intelligence, evidenced commissioning, shared operations infrastructure and the read-only VIRGIL role, with their [machine-readable contracts](contracts/). These are adopted obligations and boundaries, not evidence that ForgeV2 or VIRGIL implements them; each binds a project only from commissioning under an accepted release that provides the capability.
 
 Agreed downstream principles are recorded in [DECISIONS.md](DECISIONS.md), but later stages are not designed. The Work Order contract defines required authorization content and pre-dispatch checks; Forge delivery-cycle mechanics, ANVIL integration, token/cost/time budgets, retry enforcement, audit protocols, PR/merge lifecycle, communication transport and scheduling, automated enforcement and detailed stop conditions remain deferred. The optional ForgeV2 reference records agreed target behavior without claiming implementation. Infrastructure values remain project-specific and must be verified; no host or absolute path is fixed globally. A conditional Linux `main/` and `worktrees/` topology is documented under the verified root. After Stage 1, identify the next applicable process; if none is defined, report the framework gap for architectural resolution.
 

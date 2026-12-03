@@ -58,6 +58,22 @@ For Matt's **planned Trinity deployment**, `/srv/forgev2` is the protected deliv
 
 Investigate existing projects before migration or cleanup. This standard authorises no automatic relocation, deletion, reset, overwrite or operation on legacy code. If infrastructure is unavailable, report it BLOCKED/PENDING and stop host-dependent work. That does not prevent a separately authorised GitHub-only action whose prerequisites are independently met. Assess which Stage 1 closure requirements depend on the missing infrastructure; do not declare full initiation complete while required records or evidence are unavailable.
 
+## Mandatory application foundations and readiness
+
+Under the [commissioning standard](commissioning.md), each governed project establishes and evidences:
+
+| Foundation | Standard |
+| --- | --- |
+| Commissioning record against the versioned checklist | [Commissioning](commissioning.md) |
+| Current structural codebase intelligence | [Codebase intelligence](codebase-intelligence.md) |
+| Instrumentation, functional health and revision attribution | [Observability by Design](observability-by-design.md) |
+| Operations manifest and, per release, deployment record | [Operations contract](operations-contract.md) |
+| Verified shared infrastructure for the environment | [VIRGIL infrastructure](virgil-infrastructure.md) |
+
+New applications establish these before normal implementation, with only source- or runtime-dependent items awaiting their first candidate. Existing applications receive a read-only assessment, then codebase intelligence onboarding as the first authorised technical integration. The PIM records the infrastructure environment, the commissioning record and the date and ForgeV2 release from which these obligations bind the project. Cross-application integration is not part of project initiation or delivery.
+
+Discover and reuse shared infrastructure before proposing installation. Report an absent capability with the bounded proposal that closes it. Nothing here authorises an installation.
+
 ## Bootstrap boundary
 
 After product direction and records are sufficiently understood, the Architect authors the PIM and authorises the portable Orchestrator to assign bounded bootstrap work to a PL. Matt establishes the repository and development workspace. The PL verifies the PIM, repository and environment; performs only authorised scaffolding; prepares draft Work Orders; and returns evidence to the Orchestrator. The Orchestrator returns results to the Architect. The Architect accepts initiation; Matt retains product authority. The PL cannot approve its own draft Work Orders or begin Forge delivery before Architect authority.

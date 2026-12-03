@@ -40,6 +40,16 @@ The [secure engineering standard](standards/secure-engineering.md) establishes f
 
 The Orchestrator, PL and implementers may propose changes but cannot self-expand authority. Independent auditors remain free to assess and challenge findings or decisions without acquiring authority to change scope. The [Security by Design skill reference](skills/security-by-design.md) grants competence, not decision authority; it does not establish runtime skill loading or an audit mechanism.
 
+## Operations authority
+
+**VIRGIL** is the operations investigator defined in [VIRGIL.md](VIRGIL.md). It reads within one customer scope and writes only its own reports and records. It holds no engineering, dispatch, approval, release or infrastructure-change authority, and its reports are recommendations.
+
+**Data processing.** The data owner for a customer environment decides whether any external provider may process its operational data, source intelligence, logs or customer information, and for which provider, data scope and period. No agent, Orchestrator or Architect approval substitutes for that decision. Absent a record, processing stays local.
+
+**Shared infrastructure.** The Orchestrator owns the commissioning outcome under the [VIRGIL infrastructure standard](standards/virgil-infrastructure.md). Installation or change needs a recorded grant from the authority responsible for that environment: Matt for Matt's own environments, the customer's authorised owner for theirs. The standard, a proposal or a discovery result is not a grant.
+
+**Exceptions** to mandatory commissioning or codebase intelligence evidence need explicit Architect approval with reason, scope and expiry; material product risk escalates to Matt.
+
 ## Initiation and delivery boundaries
 
 The [project scaffolding standard](standards/project-scaffolding.md) defines the project-root Project Initiation Mandate (PIM) and verified infrastructure records. Matt establishes the project's GitHub repository and development workspace; the Architect authors the project-specific PIM from approved direction and evidence. The Orchestrator assigns bounded bootstrap work to a PL. The PL performs only authorised scaffolding and prepares draft WOs, then returns evidence through the Orchestrator. The Architect accepts initiation; Matt retains product authority.

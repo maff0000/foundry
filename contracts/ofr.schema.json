@@ -1,0 +1,558 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundry:schema:operational-fault-report:0.1",
+  "title": "FOUNDRY Operational Fault Report",
+  "description": "A recommendation produced by a read-only investigation. It is data, never implementation, dispatch or release authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "incident",
+    "scope",
+    "severity",
+    "impact",
+    "timeline",
+    "symptoms",
+    "evidence",
+    "deployment",
+    "findings",
+    "hypotheses",
+    "alternatives_considered",
+    "missing_evidence",
+    "remediation",
+    "regression_tests",
+    "recovery",
+    "verification_required",
+    "actions_performed",
+    "analysis",
+    "authority",
+    "handling"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "environment",
+        "opened_utc",
+        "status",
+        "author_role",
+        "author_instance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^OFR-[a-z][a-z0-9-]+-[0-9]{8}-[0-9]{3}$"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "opened_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "submitted",
+            "reviewed",
+            "architect_scoped",
+            "work_ordered",
+            "released",
+            "recovery_verified",
+            "recovery_failed",
+            "rejected",
+            "closed_no_change"
+          ]
+        },
+        "author_role": {
+          "const": "VIRGIL"
+        },
+        "author_instance": {
+          "type": "string"
+        }
+      }
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "application",
+          "component"
+        ],
+        "properties": {
+          "application": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "severity": {
+      "enum": [
+        "sev1",
+        "sev2",
+        "sev3",
+        "sev4"
+      ]
+    },
+    "impact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "utc",
+          "event"
+        ],
+        "properties": {
+          "utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "event": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "symptoms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "adapter",
+          "query",
+          "collected_utc",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^E[0-9]+$"
+          },
+          "kind": {
+            "enum": [
+              "log",
+              "metric",
+              "health",
+              "deployment",
+              "inventory",
+              "graph",
+              "source",
+              "document"
+            ]
+          },
+          "adapter": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "window": {
+            "type": "string"
+          },
+          "collected_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "retained_at": {
+            "type": "string"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "deployment": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "application",
+          "deployed_revision",
+          "revision_evidence",
+          "graph_state"
+        ],
+        "properties": {
+          "application": {
+            "type": "string"
+          },
+          "deployed_revision": {
+            "type": "string",
+            "description": "Full commit SHA, or UNKNOWN"
+          },
+          "revision_evidence": {
+            "type": "string"
+          },
+          "graph_state": {
+            "enum": [
+              "current",
+              "stale",
+              "missing",
+              "invalid"
+            ]
+          },
+          "graph_revision": {
+            "type": "string"
+          },
+          "graph_producer_version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "statement",
+          "class",
+          "evidence"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "class": {
+            "enum": [
+              "verified",
+              "inferred"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "statement",
+          "confidence",
+          "supports",
+          "contradicts",
+          "disproved_by"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "supports": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contradicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disproved_by": {
+            "type": "string",
+            "description": "The observation that would show this hypothesis is wrong"
+          }
+        }
+      }
+    },
+    "alternatives_considered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "remediation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recommendation",
+        "change_impact"
+      ],
+      "properties": {
+        "recommendation": {
+          "type": "string"
+        },
+        "change_impact": {
+          "type": "string"
+        }
+      }
+    },
+    "regression_tests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recovery": {
+      "type": "string"
+    },
+    "verification_required": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "actions_performed": {
+      "description": "Written by the report finaliser from the diagnostic adapters' audit log. A model-supplied value is discarded. It attests adapter calls only; 'advisory' profile reports cannot attest that nothing else was done.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "derived_from",
+        "enforcement_profile",
+        "audit_log_ref",
+        "audit_log_sha256",
+        "adapter_calls",
+        "mutating_calls",
+        "reads"
+      ],
+      "properties": {
+        "derived_from": {
+          "const": "adapter_audit_log"
+        },
+        "enforcement_profile": {
+          "enum": [
+            "enforced",
+            "advisory"
+          ]
+        },
+        "enforcement_evidence_ref": {
+          "type": "string"
+        },
+        "audit_log_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audit_log_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "adapter_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mutating_calls": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "reads": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "enforcement_profile": {
+            "const": "enforced"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "enforcement_evidence_ref"
+        ],
+        "properties": {
+          "mutating_calls": {
+            "const": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "mutating_calls": {
+            "const": "NOT_ATTESTED"
+          }
+        }
+      }
+    },
+    "authority": {
+      "const": "RECOMMENDATION_ONLY"
+    },
+    "handling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "redaction_applied",
+        "retain_until"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted"
+          ]
+        },
+        "redaction_applied": {
+          "type": "boolean"
+        },
+        "retain_until": {
+          "type": "string"
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issue": {
+          "type": "string"
+        },
+        "work_order": {
+          "type": "string"
+        },
+        "release": {
+          "type": "string"
+        },
+        "recovery_report": {
+          "type": "string"
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_runtime",
+        "model",
+        "inference_location",
+        "data_class"
+      ],
+      "properties": {
+        "agent_runtime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inference_location": {
+          "enum": [
+            "local",
+            "external",
+            "none"
+          ]
+        },
+        "data_class": {
+          "enum": [
+            "synthetic",
+            "operational"
+          ]
+        },
+        "model_qualification_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data_authority_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "inference_location": {
+                "const": "external"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data_authority_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "data_class": {
+                "const": "operational"
+              },
+              "inference_location": {
+                "enum": [
+                  "local",
+                  "external"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "model_qualification_ref"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
