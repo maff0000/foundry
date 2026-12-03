@@ -34,7 +34,7 @@ One per project, written by the Orchestrator. Where its content is safe for the 
 
 ## Counters and ledgers
 
-A Project Lead's ledger is authoritative **during a run**. Its counters are published into the Work Order's evidence in GitHub at every dispatch boundary and before any handover. Counters that are not reconciled are `UNKNOWN`: recovery reports them as such and no further specialist execution is dispatched until they are reconciled. A new Work Order version never resets them.
+A Project Lead's ledger is authoritative **during a run**. The Orchestrator reads the ledger and records the counters in the continuity record at each dispatch boundary and before any handover; the Project Lead's own publication into the Work Order's evidence at delivery is unchanged. Counters that are not reconciled are `UNKNOWN`: recovery reports them as such and the Orchestrator dispatches no further specialist execution until they are reconciled. A new Work Order version never resets them.
 
 ## Fresh-session recovery test
 
