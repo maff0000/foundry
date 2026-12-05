@@ -1,0 +1,47 @@
+# Assessment candidates for this programme. NOTHING HERE IS APPROVED OR INCORPORATED.
+# FOUNDRY itself incorporates no third-party code; each adopting repository keeps its own
+# security/EXTERNAL_CODE_REGISTER.yaml once a dependency is approved.
+status: candidates_only
+assessed_utc_date: 2026-11-30
+candidates:
+  - name: graphifyy
+    origin: https://github.com/Graphify-Labs/graphify
+    version: 0.9.123
+    commit: 5d962d2da8a9d8f50d632aaa8686d63dcf2450ff
+    artifact_sha256: 91d8602f7f6a9d17f53cabd928c5ebf37e334071d542466283684584b5b70b9d
+    licence: Apache-2.0
+    transitive_lock: forgev2 proposal, graphify-wheel-lock.sha256 (31 wheels including this one)
+    usage: structural graph builds and queries
+    evidence: static review and disposable runtime probes
+    coverage: targeted review; not a full audit; transitive wheels not individually reviewed
+    approval: none
+  - name: graylog
+    version: supported 7.1 or 7.2 line, exact version to be chosen
+    licence: SSPL-1.0
+    approval: none
+    coverage: documentation research only
+  - name: opensearch-or-graylog-datanode
+    version: per Graylog compatibility matrix
+    licence: Apache-2.0 or SSPL-1.0
+    approval: none
+    coverage: documentation research only
+  - name: mongodb-community
+    version: supported release per Graylog matrix
+    licence: SSPL-1.0
+    approval: none
+    coverage: documentation research only
+  - name: prometheus
+    version: 3.13 long-term line, exact patch to be chosen
+    licence: Apache-2.0
+    approval: none
+    coverage: documentation research only
+  - name: alertmanager
+    version: to be chosen
+    licence: Apache-2.0
+    approval: none
+    coverage: documentation research only
+  - name: opentelemetry-semantic-conventions
+    version: 1.45.0
+    licence: Apache-2.0
+    approval: none
+    coverage: documentation research only
