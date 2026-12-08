@@ -50,7 +50,7 @@
   {
    "id": "A1",
    "section": "A",
-   "requirement": "Authorised host and environment identified and matched to the executing machine",
+   "requirement": "Development machine and environment identified and matched to the executing machine",
    "applies_to": [
     "new",
     "existing"
@@ -1253,21 +1253,21 @@
   {
    "id": "J1",
    "section": "J",
-   "requirement": "Authorised host record approved by the Product Owner, with identity and classes for every host",
+   "requirement": "Machine identity and workspace recorded; where the build-host standard requires it, an authorised host record approved by the Product Owner",
    "applies_to": [
     "new",
     "existing"
    ],
    "mandatory": true,
    "verification": "both",
-   "evidence_required": "record version, digest and approval reference",
+   "evidence_required": "recorded identity and workspace; record version, digest and approval reference where required",
    "capability": "host.record",
    "deferrable_until_source": false
   },
   {
    "id": "J2",
    "section": "J",
-   "requirement": "Executing machine's observed identity matched to the designated host before dispatch, build and test",
+   "requirement": "Executing machine's observed identity matched to the Work Order's target before dispatch, build and test",
    "applies_to": [
     "new",
     "existing",
@@ -1282,7 +1282,7 @@
   {
    "id": "J3",
    "section": "J",
-   "requirement": "Designated host holds the class the activity requires; no class assumed",
+   "requirement": "Where a host record is required, the designated host holds the class the activity requires; no class assumed",
    "applies_to": [
     "new",
     "existing",

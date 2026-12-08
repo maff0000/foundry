@@ -4,7 +4,7 @@
 
 This standard governs discovery-driven infrastructure and project-record bootstrap for FOUNDRY projects. It defines what must be established, not a fixed host or scripted workflow. Apply professional judgment and risk-proportionate investigation. Do not invent project facts or perform automatic operations on legacy code.
 
-The Product Owner is Product Owner and provides or confirms the project's GitHub repository, development host and project root. None is a global constant: repository owner/name, remote, host, IP, SSH alias, path, branch and connectivity are discovered project facts. Verify existence, identity, access and current state before use; do not inherit another project's settings by assumption. Record value, evidence and status truthfully.
+The Product Owner is Product Owner and provides or confirms the project's GitHub repository. For internal development the machine and project root are discovered and recorded. None is a global constant: repository owner/name, remote, host, IP, SSH alias, path, branch and connectivity are discovered project facts. Verify existence, identity, access and current state before use; do not inherit another project's settings by assumption. Record value, evidence and status truthfully.
 
 ## Architect Gateway registration for new projects (capability-gated)
 
@@ -30,7 +30,7 @@ The PIM records, as applicable:
 - Project identity, NEW/EXISTING route, author/date/version and immutable FOUNDRY governing revision.
 - Approved product intent, beneficiaries, Product Goal, outcomes, scope, exclusions, constraints, assumptions, unknowns, risks and security expectations, with links to authoritative decisions and evidence.
 - The actual GitHub repository, default branch and verified baseline; actual development host/root and connectivity; verification evidence/status; and applicable workspace conventions. Unavailable or unknown facts remain explicit and block dependent actions.
-- The [authorised host record](build-host-governance.md): hosts, verified identities, approved classes and the designated host for each activity.
+- The machine identity and workspace under the [build-host governance standard](build-host-governance.md), with the authorised host record where one is required.
 - An explicit execution target for engineering expressed as a verified `development-host:/absolute/project/path`, plus the canonical checkout and worktree parent underneath it. Distinguish this target from the Orchestrator's control host; they are not interchangeable.
 - When ForgeV2 is used, the identifiable engine installation and version, its protected installation boundary, and the intended application environment/workspace. Keep engine identity separate from product identity; record only verified deployment-specific facts.
 - Required project records and bootstrap deliverables, bounded initiation authority, exclusions, stop conditions and the prohibition on Forge delivery before Architect authority.
@@ -55,7 +55,7 @@ Application source, assets, Work Orders, application logs, test artifacts, build
 
 **Execution rule:** no engineering dispatch until the actual `development-host:/path`, canonical checkout and separate worktree parent are declared, verified and recorded for that project. Never derive them from a previous project, the Orchestrator's current working directory, a default host, `/tmp`, the PL's home, or the engine installation. Delivery runs locally on that machine; no remote dispatch is part of the framework. An unavailable machine is BLOCKED, not permission to create a local substitute.
 
-Which hosts a project may use, and for what, is set by its authorised host record under the [build-host governance standard](build-host-governance.md). Where a delivery engine or framework reference is installed, its paths are recorded per host and their existence and immutability verified there, never assumed. Application Work Orders never write into either installation, locally or remotely; only a separately authorised ForgeV2 or FOUNDRY update changes its own.
+Which machines a project may use is set by the [build-host governance standard](build-host-governance.md). Where a delivery engine or framework reference is installed, its paths are recorded per host and their existence and immutability verified there, never assumed. Application Work Orders never write into either installation, locally or remotely; only a separately authorised ForgeV2 or FOUNDRY update changes its own.
 
 Investigate existing projects before migration or cleanup. This standard authorises no automatic relocation, deletion, reset, overwrite or operation on legacy code. If infrastructure is unavailable, report it BLOCKED/PENDING and stop host-dependent work. That does not prevent a separately authorised GitHub-only action whose prerequisites are independently met. Assess which Stage 1 closure requirements depend on the missing infrastructure; do not declare full initiation complete while required records or evidence are unavailable.
 

@@ -29,7 +29,7 @@ An approved WO MUST communicate the following information clearly enough for a P
 - Exact application/project root, canonical checkout and explicitly authorised worktree parent/path, and (when ForgeV2 is used) the identifiable engine installation/version and protected installation boundary.
 - Actual verified development **execution** host and absolute project path, recorded together as `host:/path`. Delivery runs locally on that machine.
 - Any repository-specific access, submodule, generated-file or working-tree prerequisites relevant to safe work.
-- The [authorised host record](build-host-governance.md) version and, for each activity the WO needs (develop, build, test, index, infrastructure), the designated host reference.
+- The [authorised host record](build-host-governance.md) version and, for each activity the WO needs (develop, build, test, index, infrastructure), the designated host reference, where that standard requires a record. For internal development on a compatible machine, the automatically recorded machine identity and workspace instead.
 
 Repository, host, path, IP address and SSH alias are project facts, not FOUNDRY defaults. Record only values actually verified for this project and WO. A host or workspace that is unavailable or ambiguous blocks dependent work; do not substitute a familiar environment by assumption.
 
@@ -101,7 +101,7 @@ Before dispatching any Engineer or other delivery specialist, the PL MUST verify
 4. The target project identity, explicit canonical project root, branch and authorised worktree parent/path are verified as belonging to that project and WO; no implicit path fallback is permitted.
 5. Where ForgeV2 is used, its installation identity/version and protected boundary are verified; the application workspace is distinct from both the engine installation and any FOUNDRY reference installation, and no application write path overlaps either.
 6. The exact development `host:/path` is verified, available and local to the delivery; no environment value has been presumed or substituted.
-   The executing machine's observed identity and classes satisfy the [build-host governance standard](build-host-governance.md) for each activity; any mismatch is `BLOCKED`, with no override and no relocation.
+   The executing machine satisfies the [build-host governance standard](build-host-governance.md) ; any mismatch is `BLOCKED`, with no override.
 7. Intended outcome, change scope, exclusions, dependencies and prerequisites are sufficiently clear and verified for responsible execution.
 8. Acceptance criteria are observable and testable; mechanical tests, independent Tester verification, Auditor review and DevSecOps assessment are defined with evidence expectations and candidate identification.
 9. Applicable architectural, engineering, security, dependency and external-code requirements are identified, with required approvals present.

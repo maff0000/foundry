@@ -76,7 +76,7 @@ Project records MUST preserve the security understanding established during init
 
 ## Project infrastructure and communications
 
-Project records communicate actual GitHub repository, default branch/baseline, designated host and root, access evidence, canonical checkout and isolated worktree locations where applicable, with truthful verification/availability status. These are per-project facts, not FOUNDRY constants. The project root's PIM is the detailed initiation snapshot; the README provides orientation and points to it.
+Project records communicate actual GitHub repository, default branch/baseline, development machine and root, access evidence, canonical checkout and isolated worktree locations where applicable, with truthful verification/availability status. These are per-project facts, not FOUNDRY constants. The project root's PIM is the detailed initiation snapshot; the README provides orientation and points to it.
 
 Record the exact initiation Issue and each WO Issue in project records where applicable. An approved WO identifies its exact per-role `.log` paths, writers/readers, event-driven reporting, escalation and final evidence. Issue locations and log paths are not invented or silently substituted. The [the Orchestrator handoff](../delivery/orchestrator-handoff.md) is the authoritative interface; the ten-minute inspection interval is an operating target, not evidence of an unattended monitor.
 
