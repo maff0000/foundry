@@ -2,11 +2,11 @@
 
 States where engineering work may run and how that is enforced. It applies with the [Work Order contract](work-order-contract.md), [project scaffolding](project-scaffolding.md) and [commissioning](commissioning.md).
 
-**A host is used only for what the project record authorises it to do.** Access to a host, spare capacity or an earlier project's use of it is not authority.
+**A machine is used only within its authority:** internal development on a compatible machine (below), otherwise what the project record authorises. Access, spare capacity or an earlier project's use does not make an unsuitable machine suitable.
 
 ## Internal development
 
-For internal development on a compatible machine, **no authorised host record and no host sign-off is needed** (FND-070). The Orchestrator discovers the machine's identity and the project workspace and records them automatically; ForgeV2's `forge-start` writes the machine name, project root and worktree to the Work Order ledger. Using or changing such a machine is routine.
+For internal development on a compatible machine, **no authorised host record and no host sign-off is needed** (FND-070). The Orchestrator discovers the machine's identity and the project workspace and records them automatically; ForgeV2's `forge-start` checks that the Work Order's `HOST` identifies this machine and records that value, with the project root and worktree, in the ledger. Using or changing such a machine is routine.
 
 A machine is compatible when it has the delivery engine's prerequisites, is not a customer or production installation, is not recorded only for another purpose (for example inference), and delivery there creates no new material exposure, such as root delivery beside live services or customer data. Anything else needs the approved record and the rules below.
 
@@ -62,4 +62,4 @@ Positive and negative tests on the real engine cover at least: the designated ho
 
 ## Existing use
 
-Work that ran on a host without an approved role is inventoried and its removal prepared for approval, without disturbing the host's authorised services. Evidence obtained there is labelled as obtained outside the designated host and is repeated before it supports acceptance.
+Where a record is required, work that ran on a host without an approved role is inventoried and its removal prepared for approval, without disturbing the host's authorised services. Evidence obtained there is labelled as obtained outside the designated host and is repeated before it supports acceptance.

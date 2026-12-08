@@ -8,7 +8,7 @@ FOUNDRY is an Agile-based AI Software Development Framework that adapts establis
 
 The Product Owner owns product purpose, Product Vision, business objectives, intended value and outcomes, Product Goal, product direction, business priorities, material scope decisions, business and product risk acceptance, final approval of product direction and final product acceptance.
 
-The Product Owner may know the outcome they want without detailed domain or technical expertise. He is not expected to independently resolve unfamiliar questions. The Architect supplies investigation, alternatives and analysis so the Product Owner can make informed product decisions.
+The Product Owner may know the outcome they want without detailed domain or technical expertise. They are not expected to independently resolve unfamiliar questions. The Architect supplies investigation, alternatives and analysis so the Product Owner can make informed product decisions.
 
 ### Project Architect
 
@@ -52,7 +52,7 @@ The Orchestrator, PL and implementers may propose changes but cannot self-expand
 
 ## Initiation and delivery boundaries
 
-The [project scaffolding standard](standards/project-scaffolding.md) defines the project-root Project Initiation Mandate (PIM) and verified infrastructure records. The Product Owner establishes the project's GitHub repository and development workspace; the Architect authors the project-specific PIM from approved direction and evidence. The Orchestrator assigns bounded bootstrap work to a PL. The PL performs only authorised scaffolding and prepares draft WOs, then returns evidence through the Orchestrator. The Architect accepts initiation; the Product Owner retains product authority.
+The [project scaffolding standard](standards/project-scaffolding.md) defines the project-root Project Initiation Mandate (PIM) and verified infrastructure records. The Product Owner establishes the project's GitHub repository; for internal development the machine and workspace are discovered and recorded; the Architect authors the project-specific PIM from approved direction and evidence. The Orchestrator assigns bounded bootstrap work to a PL. The PL performs only authorised scaffolding and prepares draft WOs, then returns evidence through the Orchestrator. The Architect accepts initiation; the Product Owner retains product authority.
 
 After Architect acceptance, the Orchestrator dispatches approved WOs to PLs. A fresh PL context is established for each WO from its approved records. Each WO must meet the [Work Order contract](standards/work-order-contract.md), including explicit Architect approval of the exact reviewed version and verified entry gates before specialist dispatch. Each PL controls Git operations only within its WO and coordinates Forge specialists, which cannot commit or push. The PL returns delivery evidence through the Orchestrator for the Architect's architectural acceptance. Codex assistance is optional and separately authorised.
 

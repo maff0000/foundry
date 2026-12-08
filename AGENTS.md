@@ -38,8 +38,8 @@ Apply the secure engineering standard during initiation and authorised developme
 ## Scope and authority
 
 - Keep framework changes in FOUNDRY and product-specific records in the product's own repository. Do not add active product backlogs or outstanding product decisions here.
-- The Product Owner owns product direction, scope, priority and final product acceptance. The Architect stewards architecture, critically reviews proposals and determines architectural acceptance. The Orchestrator assigns authorised work to a PL and receives aggregate status; The PL controls engineering delivery for one WO.
-- Authority flows the Product Owner and Architect → Orchestrator → PL → Engineer/Auditor/Tester/DevSecOps. A role or tool does not gain additional authority by reading its responsibilities.
+- The Product Owner owns product direction, scope, priority and final product acceptance. The Architect stewards architecture, critically reviews proposals and determines architectural acceptance. The Orchestrator assigns authorised work to a PL and receives aggregate status; the PL controls engineering delivery for one WO.
+- Authority flows Product Owner and Architect → Orchestrator → PL → Engineer/Auditor/Tester/DevSecOps. A role or tool does not gain additional authority by reading its responsibilities.
 - Reading a document does not grant permission to change it. Repository access is not product or architectural approval.
 - A Product Backlog Item (PBI) is a desired capability or value, not a Work Order, Sprint or implementation instruction. DEFINED does not mean implementation-ready; PROVISIONAL and PLACEHOLDER items do not authorise agents to invent requirements.
 - Stage 1 approval establishes product direction and the initial backlog. It does not independently authorise implementation.

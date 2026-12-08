@@ -1310,7 +1310,7 @@
   {
    "id": "J5",
    "section": "J",
-   "requirement": "No workload moved to another host without a new approval; unavailability reported as blocked",
+   "requirement": "Where a host record applies, no workload moved to another host without a new approval; unavailability reported as blocked",
    "applies_to": [
     "new",
     "existing",
@@ -1351,7 +1351,7 @@
   {
    "id": "J8",
    "section": "J",
-   "requirement": "Earlier use of hosts without an approved role inventoried and its removal prepared",
+   "requirement": "Where a host record applies, earlier use of hosts without an approved role inventoried and its removal prepared",
    "applies_to": [
     "existing",
     "environment"
