@@ -7,7 +7,7 @@ Result states and aggregation rules are defined in the JSON file.
 
 | ID | Requirement | Method | Evidence | May await source |
 | --- | --- | --- | --- | --- |
-| A1 | Authorised host and environment identified and matched to the executing machine | A | host identity probe compared with the declared target |  |
+| A1 | Development machine and environment identified and matched to the executing machine | A | host identity probe compared with the declared target |  |
 | A2 | Installation and delivery permissions verified for each acting identity | A+T | per-identity capability probe including a negative case |  |
 | A3 | Existing shared infrastructure discovered before any installation | A | discovery inventory with search scope stated |  |
 | A4 | Dependency versions match the approved lock by digest | A | digest comparison |  |
@@ -141,14 +141,14 @@ Result states and aggregation rules are defined in the JSON file.
 
 | ID | Requirement | Method | Evidence | May await source |
 | --- | --- | --- | --- | --- |
-| J1 | Authorised host record approved by the Product Owner, with identity and classes for every host | A+T | record version, digest and approval reference |  |
-| J2 | Executing machine's observed identity matched to the designated host before dispatch, build and test | A | identity observation and comparison in the delivery ledger |  |
-| J3 | Designated host holds the class the activity requires; no class assumed | A | class check result |  |
+| J1 | Machine identity and workspace recorded; where the build-host standard requires it, an authorised host record approved by the Product Owner | A+T | recorded identity and workspace; record version, digest and approval reference where required |  |
+| J2 | Executing machine's observed identity matched to the Work Order's target before dispatch, build and test | A | identity observation and comparison in the delivery ledger |  |
+| J3 | Where a host record is required, the designated host holds the class the activity requires; no class assumed | A | class check result |  |
 | J4 | Wrong host, changed identity, missing class and missing or stale record each fail closed | A | negative test results on the real engine |  |
-| J5 | No workload moved to another host without a new approval; unavailability reported as blocked | A+T | blocked result and approval history |  |
+| J5 | Where a host record applies, no workload moved to another host without a new approval; unavailability reported as blocked | A+T | blocked result and approval history |  |
 | J6 | Inference hosts refused for engineering work unless a further class is recorded | A | negative test result |  |
 | J7 | Independent assurance of the positive and negative host tests | T | assurance report for the engine release |  |
-| J8 | Earlier use of hosts without an approved role inventoried and its removal prepared | T | inventory and removal plan |  |
+| J8 | Where a host record applies, earlier use of hosts without an approved role inventoried and its removal prepared | T | inventory and removal plan |  |
 
 ## Result states
 

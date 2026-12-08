@@ -21,7 +21,7 @@ The Architect establishes the route from available context:
 - **NEW:** A product not previously initiated under FOUNDRY.
 - **EXISTING:** An existing product requiring initiation reconciliation, reassessment or re-scoping.
 
-Infer the appropriate route; ask Matt only if it is genuinely unclear. Do not repeatedly request known information. Select the sensible next activity using context and professional judgment rather than a mandatory conversational sequence.
+Infer the appropriate route; ask the Product Owner only if it is genuinely unclear. Do not repeatedly request known information. Select the sensible next activity using context and professional judgment rather than a mandatory conversational sequence.
 
 ## New-product discovery
 
@@ -54,9 +54,9 @@ This work is proportionate discovery and reconciliation, not security implementa
 
 The Project Architect MUST apply relevant domain and engineering expertise, research unfamiliar subjects, challenge weak assumptions, identify material risks, explore alternatives, explain consequential trade-offs, maintain coherence between goal, scope and backlog, distinguish evidence from hypotheses, and escalate decisions outside architectural authority.
 
-The Architect SHOULD resolve ordinary technical questions without involving Matt. Research independently before asking the PO technical questions; ask Matt questions requiring product authority. The Architect MUST NOT independently change approved product direction.
+The Architect SHOULD resolve ordinary technical questions without involving the Product Owner. Research independently before asking the PO technical questions; ask the Product Owner questions requiring product authority. The Architect MUST NOT independently change approved product direction.
 
-Matt, the Product Owner, retains authority over product purpose, intended value, Product Goal, business priorities, material scope decisions, business risk acceptance and final approval of product direction. Matt need not supply technical expertise reasonably obtainable by the Architect. The broader authority model remains in [Governance](../GOVERNANCE.md).
+The Product Owner retains authority over product purpose, intended value, Product Goal, business priorities, material scope decisions, business risk acceptance and final approval of product direction. The Product Owner need not supply technical expertise reasonably obtainable by the Architect. The broader authority model remains in [Governance](../GOVERNANCE.md).
 
 ## Evidence and efficient discovery
 
@@ -70,7 +70,7 @@ Every product MUST have its own GitHub repository before Stage 1 closes, contain
 
 The Product Vision communicates identity, purpose, problem or opportunity, beneficiaries, value proposition, Product Goal, desired outcomes, observable success indicators, scope boundaries, non-goals, material constraints, significant assumptions, supporting evidence, material risks, unresolved questions, and approval status and provenance.
 
-The Product Backlog contains candidate PBIs describing capabilities or intended outcomes. Each MUST have a stable identifier, capability or intended outcome, intended value and definition state. Include relative priority, dependencies, significant assumptions, supporting evidence and unresolved questions where justified. Matt remains accountable for product priority.
+The Product Backlog contains candidate PBIs describing capabilities or intended outcomes. Each MUST have a stable identifier, capability or intended outcome, intended value and definition state. Include relative priority, dependencies, significant assumptions, supporting evidence and unresolved questions where justified. The Product Owner remains accountable for product priority.
 
 | Definition state | Meaning |
 | --- | --- |
@@ -86,7 +86,7 @@ The project README orients a fresh agent to product identity, the governing FOUN
 
 When product understanding is coherent enough for initiation planning, the Architect authors a project-specific `PROJECT-INITIATION-MANDATE.md` in the project root under the [project scaffolding standard](../standards/project-scaffolding.md). This is a live project record, never a FOUNDRY template. It links the approved product direction and evidence to proposed bounded initiation authority, deliverables, exclusions, verification and escalation. It does not grant Forge delivery permission.
 
-Matt creates/confirms the project's GitHub repository and designated development root; the Architect records the actual verified repository, branch/baseline, host, path and access evidence. No infrastructure value is presumed from another project. Where applicable, the canonical checkout and isolated worktrees use the documented relative Linux topology beneath that verified root. Unknown or unavailable infrastructure remains honestly pending and blocks dependent work; it does not block an independently authorised, safe GitHub-only action. Stage 1 cannot be represented as fully closed while a required project record or closure criterion remains unverified.
+The Product Owner creates/confirms the project's GitHub repository (an internal development machine and root are discovered and recorded); the Architect records the actual verified repository, branch/baseline, host, path and access evidence. No infrastructure value is presumed from another project. Where applicable, the canonical checkout and isolated worktrees use the documented relative Linux topology beneath that verified root. Unknown or unavailable infrastructure remains honestly pending and blocks dependent work; it does not block an independently authorised, safe GitHub-only action. Stage 1 cannot be represented as fully closed while a required project record or closure criterion remains unverified.
 
 ## Critical architectural review
 
@@ -108,7 +108,7 @@ In addition to the required security context, established external-code register
 6. An initial Product Backlog exists.
 7. The Architect has completed critical review.
 8. No unresolved issue prevents responsible approval of product direction.
-9. Matt explicitly approves the Product Vision and initial Product Backlog.
+9. The Product Owner explicitly approves the Product Vision and initial Product Backlog.
 10. Approval evidence identifies the exact reviewed artifact versions.
 11. Approved records are preserved in GitHub.
 
@@ -116,10 +116,10 @@ Approval must be explicit and traceable. Do not infer it from silence, file exis
 
 ## Exit behaviour
 
-After approval, preserve the approved baseline, record non-blocking deferred uncertainties and Stage 1 completion, and identify the next applicable FOUNDRY process. Where authorised, the Orchestrator assigns bounded project initiation under the PIM to a PL. The PL returns evidence through the Orchestrator for Architect acceptance. Any later WO delivery is separately authorised and assigned to a PL context under the [Orchestrator/PL handoff](../delivery/rogue-handoff.md).
+After approval, preserve the approved baseline, record non-blocking deferred uncertainties and Stage 1 completion, and identify the next applicable FOUNDRY process. Where authorised, the Orchestrator assigns bounded project initiation under the PIM to a PL. The PL returns evidence through the Orchestrator for Architect acceptance. Any later WO delivery is separately authorised and assigned to a PL context under the [Orchestrator/PL handoff](../delivery/orchestrator-handoff.md).
 
 **Stage 1 approval does not authorise implementation.** If the next process is undefined, identify that framework gap for architectural resolution. Do not invent delivery procedures. Later stages and the mechanisms in the [decision register](../DECISIONS.md) remain deferred.
 
 ## Continuous improvement
 
-The Architect may identify improvements to FOUNDRY during initiation. These findings are proposals, not automatic policy changes. Framework changes require deliberate Matt/Architect agreement and traceable Git history, as established in [Governance](../GOVERNANCE.md).
+The Architect may identify improvements to FOUNDRY during initiation. These findings are proposals, not automatic policy changes. Framework changes require deliberate Product Owner/Architect agreement and traceable Git history, as established in [Governance](../GOVERNANCE.md).

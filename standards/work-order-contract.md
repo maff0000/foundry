@@ -4,7 +4,7 @@
 
 A Work Order (WO) is the bounded, approved authorization for one engineering delivery unit. **One WO corresponds to one bounded ForgeV2 delivery cycle.** One Product Backlog Item (PBI) may be delivered through multiple WOs; a PBI is not itself implementation authority. A Project Initiation Mandate (PIM) establishes initiation context, not authority to implement application changes. Approval of the Product Vision or Product Backlog does not approve a WO.
 
-The Project Architect approves engineering delivery within the approved product and architectural scope. A PL may prepare and refine a draft WO but cannot approve it or dispatch its own draft. The Orchestrator dispatches an approved WO to a PL. Matt retains product direction, priorities, material product-risk decisions and final product acceptance. Product-direction changes, priorities or material product-risk acceptance requiring Matt's decision must be resolved before affected work proceeds. Approval authority does not expand scope beyond the reviewed WO.
+The Project Architect approves engineering delivery within the approved product and architectural scope. A PL may prepare and refine a draft WO but cannot approve it or dispatch its own draft. The Orchestrator dispatches an approved WO to a PL. The Product Owner retains product direction, priorities, material product-risk decisions and final product acceptance. Product-direction changes, priorities or material product-risk acceptance requiring the Product Owner's decision must be resolved before affected work proceeds. Approval authority does not expand scope beyond the reviewed WO.
 
 This standard defines the minimum content and entry conditions, not a blank form, scripted interview, orchestration mechanism or claim of technical enforcement. The WO author creates the actual contract from verified project context and approved decisions. Unknown information remains explicit; missing authority, evidence or constraints are not invented.
 
@@ -27,15 +27,15 @@ An approved WO MUST communicate the following information clearly enough for a P
 - Exact GitHub repository identity and the verified starting commit SHA.
 - The authorized branch and worktree boundary, including what repository state must remain untouched.
 - Exact application/project root, canonical checkout and explicitly authorised worktree parent/path, and (when ForgeV2 is used) the identifiable engine installation/version and protected installation boundary.
-- Actual verified development **execution** host and absolute project path, recorded together as `host:/path`, plus the verified remote execution route when the Orchestrator runs elsewhere. The Orchestrator/control host alone is not an execution target.
+- Actual verified development **execution** host and absolute project path, recorded together as `host:/path`. Delivery runs locally on that machine.
 - Any repository-specific access, submodule, generated-file or working-tree prerequisites relevant to safe work.
-- The [authorised host record](build-host-governance.md) version and, for each activity the WO needs (develop, build, test, index, infrastructure), the designated host reference.
+- The [authorised host record](build-host-governance.md) version and, for each activity the WO needs (develop, build, test, index, infrastructure), the designated host reference, where that standard requires a record. For internal development on a compatible machine, the automatically recorded machine identity and workspace instead.
 
 Repository, host, path, IP address and SSH alias are project facts, not FOUNDRY defaults. Record only values actually verified for this project and WO. A host or workspace that is unavailable or ambiguous blocks dependent work; do not substitute a familiar environment by assumption.
 
 Application source, worktrees, Work Orders, application-specific logs, tests, builds, dependencies, runtime data and assets belong to the target application's workspace. They MUST NOT be placed in or write into the ForgeV2 engine installation. The installed engine is protected during application delivery. A Work Order changing ForgeV2 itself requires separate engine-development authority and must not be mixed with an application WO.
 
-The optional FOUNDRY framework installation is also immutable during application WOs. Neither installation may be selected as a project root, worktree parent, scratch or build location. No location may be inferred from process working directory, a previous assignment, the controller host or a temporary directory. If a remote target is named, prove the remote PL/specialist execution path; do not fall back to doing the work on the control host. Protected installation paths are recorded per host and verified there.
+The optional FOUNDRY framework installation is also immutable during application WOs. Neither installation may be selected as a project root, worktree parent, scratch or build location. No location may be inferred from process working directory, a previous assignment, the controller host or a temporary directory. A remote target is `BLOCKED`: delivery runs locally on the recorded machine, with no fallback to another. Protected installation paths are recorded per host and verified there.
 
 ### Delivery boundary
 
@@ -78,7 +78,7 @@ The PL owns the authoritative WO delivery record and reports aggregate progress,
 - Engineer, Auditor, Tester and DevSecOps each have an independent execution counter for the WO. A maximum of four executions per specialist, including the first invocation, is permitted; a fifth is prohibited. Counts persist across agent restarts and context resets.
 - Each specialist checks its own execution limit. The PL owns the authoritative persisted per-specialist execution state for the WO and records the state in the WO-specific PL evidence/log location identified by the contract, and the Orchestrator records the counters it can observe (the PL result and the ledger copy committed with the delivery record) in the continuity record when the PL run returns and before any handover; counters it cannot observe are `UNKNOWN` and the Orchestrator dispatches no further execution until they are settled. A counter cannot be reset to evade its bound, and a replacement WO cannot be created to bypass exhaustion.
 - Exhaustion produces FAIL with the reason and evidence. Only Engineer escalates an execution failure to the PL; the PL reports aggregate progress or terminal escalation through the Orchestrator.
-- Material architectural ambiguity returns to the Architect. Product-direction, priority or material product-risk decisions return to Matt through the governance chain. A PL, Orchestrator or specialist cannot expand authority or scope by interpretation.
+- Material architectural ambiguity returns to the Architect. Product-direction, priority or material product-risk decisions return to the Product Owner through the governance chain. A PL, Orchestrator or specialist cannot expand authority or scope by interpretation.
 - Any failed entry prerequisite or blocking condition produces BLOCKED with the specific reason and evidence. Stop affected work until the authorized decision or missing prerequisite is resolved. Do not silently bypass gates.
 
 These are documentary requirements for authorised work, not proof that counters, permissions, tools or workflow gates are technically enforced. Exact runtime, storage and enforcement mechanisms remain unimplemented design work.
@@ -87,7 +87,7 @@ These are documentary requirements for authorised work, not proof that counters,
 
 The WO MUST be an identifiable artifact in the product's GitHub repository and linked to its exact GitHub Issue. Before approval, preserve the candidate WO in an immutable repository version, such as a commit containing its path and content. The Architect's explicit approval MUST be recorded through a traceable GitHub mechanism and identify the exact artifact path and immutable version reviewed. For example, an explicit Architect-authored approval comment on the WO Issue can name the repository, path and already-existing commit SHA; GitHub records the commenting identity and time. The comment records the authorized decision but does not create broader scope. A subsequent change to that content requires a new identifiable version and renewed Architect approval before dispatch.
 
-The approval record must identify the approver, explicit decision, date/time, artifact path and immutable version (for example, the already-existing commit SHA containing the WO). Create the artifact version first and record approval afterward; do not place a commit SHA in the artifact that purports to identify the commit introducing that same content. A branch name, open Issue, document's presence, silence, checklist, or approval of an earlier version is not approval of the current WO. Matt's product decisions and material risk acceptance must also be separately evidenced when applicable.
+The approval record must identify the approver, explicit decision, date/time, artifact path and immutable version (for example, the already-existing commit SHA containing the WO). Create the artifact version first and record approval afterward; do not place a commit SHA in the artifact that purports to identify the commit introducing that same content. A branch name, open Issue, document's presence, silence, checklist, or approval of an earlier version is not approval of the current WO. The Product Owner's product decisions and material risk acceptance must also be separately evidenced when applicable.
 
 The Orchestrator dispatches only the exact Architect-approved WO version. If the WO changes after approval, pause dispatch or affected work and return the revised version for review. This defines approval evidence, not a mandatory pull request, merge sequence or automated permission control.
 
@@ -96,12 +96,12 @@ The Orchestrator dispatches only the exact Architect-approved WO version. If the
 Before dispatching any Engineer or other delivery specialist, the PL MUST verify and record that:
 
 1. The WO has a stable identifier, exact Issue, immutable artifact version and explicit Architect approval evidence for that version.
-2. Product decisions requiring Matt's authority are recorded; the requested work remains within approved product and architectural scope.
+2. Product decisions requiring the Product Owner's authority are recorded; the requested work remains within approved product and architectural scope.
 3. Repository identity and the starting commit are verified against the approved WO.
 4. The target project identity, explicit canonical project root, branch and authorised worktree parent/path are verified as belonging to that project and WO; no implicit path fallback is permitted.
 5. Where ForgeV2 is used, its installation identity/version and protected boundary are verified; the application workspace is distinct from both the engine installation and any FOUNDRY reference installation, and no application write path overlaps either.
-6. The exact development `host:/path` is verified and available, and if different from the Orchestrator host the remote execution route is demonstrated; no environment value has been presumed or substituted.
-   The executing machine's observed identity and classes satisfy the [build-host governance standard](build-host-governance.md) for each activity; any mismatch is `BLOCKED`, with no override and no relocation.
+6. The exact development `host:/path` is verified, available and local to the delivery; no environment value has been presumed or substituted.
+   The executing machine satisfies the [build-host governance standard](build-host-governance.md) ; any mismatch is `BLOCKED`, with no override.
 7. Intended outcome, change scope, exclusions, dependencies and prerequisites are sufficiently clear and verified for responsible execution.
 8. Acceptance criteria are observable and testable; mechanical tests, independent Tester verification, Auditor review and DevSecOps assessment are defined with evidence expectations and candidate identification.
 9. Applicable architectural, engineering, security, dependency and external-code requirements are identified, with required approvals present.
@@ -110,7 +110,7 @@ Before dispatching any Engineer or other delivery specialist, the PL MUST verify
 
 Where the project is bound by the [commissioning standard](commissioning.md), the PL also records codebase intelligence and infrastructure readiness. A missing, failed or stale capability is recorded rather than silently passed; safe authorised work may continue, but acceptance of whatever depends on it is held.
 
-If any gate fails, the PL records **BLOCKED**, identifies the failed condition and supporting evidence, and reports through the Orchestrator. The Architect resolves architectural ambiguity; Matt resolves product-authority decisions. Work may resume only after the relevant authority resolves the blocker and the entry conditions are re-verified. A PL cannot waive a gate, infer approval or dispatch around a failure.
+If any gate fails, the PL records **BLOCKED**, identifies the failed condition and supporting evidence, and reports through the Orchestrator. The Architect resolves architectural ambiguity; the Product Owner resolves product-authority decisions. Work may resume only after the relevant authority resolves the blocker and the entry conditions are re-verified. A PL cannot waive a gate, infer approval or dispatch around a failure.
 
 ## ForgeV1 and ForgeV2 intake boundary
 
