@@ -35,7 +35,7 @@ Repository, host, path, IP address and SSH alias are project facts, not FOUNDRY 
 
 Application source, worktrees, Work Orders, application-specific logs, tests, builds, dependencies, runtime data and assets belong to the target application's workspace. They MUST NOT be placed in or write into the ForgeV2 engine installation. The installed engine is protected during application delivery. A Work Order changing ForgeV2 itself requires separate engine-development authority and must not be mixed with an application WO.
 
-The optional FOUNDRY framework installation is also immutable during application WOs. Neither installation may be selected as a project root, worktree parent, scratch or build location. No location may be inferred from process working directory, a previous assignment, the controller host or a temporary directory. If a remote target is named, prove the remote PL/specialist execution path; do not fall back to doing the work on the control host. Protected installation paths are recorded per host and verified there.
+The optional FOUNDRY framework installation is also immutable during application WOs. Neither installation may be selected as a project root, worktree parent, scratch or build location. No location may be inferred from process working directory, a previous assignment, the controller host or a temporary directory. A remote target is `BLOCKED`: delivery runs locally on the recorded machine, with no fallback to another. Protected installation paths are recorded per host and verified there.
 
 ### Delivery boundary
 

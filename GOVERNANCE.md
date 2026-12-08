@@ -8,7 +8,7 @@ FOUNDRY is an Agile-based AI Software Development Framework that adapts establis
 
 The Product Owner owns product purpose, Product Vision, business objectives, intended value and outcomes, Product Goal, product direction, business priorities, material scope decisions, business and product risk acceptance, final approval of product direction and final product acceptance.
 
-The Product Owner may know the outcome he wants without detailed domain or technical expertise. He is not expected to independently resolve unfamiliar questions. The Architect supplies investigation, alternatives and analysis so the Product Owner can make informed product decisions.
+The Product Owner may know the outcome they want without detailed domain or technical expertise. He is not expected to independently resolve unfamiliar questions. The Architect supplies investigation, alternatives and analysis so the Product Owner can make informed product decisions.
 
 ### Project Architect
 
@@ -46,7 +46,7 @@ The Orchestrator, PL and implementers may propose changes but cannot self-expand
 
 **Data processing.** The data owner for a customer environment decides whether any external provider may process its operational data, source intelligence, logs or customer information, and for which provider, data scope and period. No agent, Orchestrator or Architect approval substitutes for that decision. Absent a record, processing stays local.
 
-**Shared infrastructure.** The Orchestrator owns the commissioning outcome under the [VIRGIL infrastructure standard](standards/virgil-infrastructure.md). Installation or change needs a recorded grant from the authority responsible for that environment: The Product Owner for the Product Owner's own environments, the customer's authorised owner for theirs. The standard, a proposal or a discovery result is not a grant.
+**Shared infrastructure.** The Orchestrator owns the commissioning outcome under the [VIRGIL infrastructure standard](standards/virgil-infrastructure.md). Installation or change needs a recorded grant from the authority responsible for that environment: the Product Owner for the Product Owner's own environments, the customer's authorised owner for theirs. The standard, a proposal or a discovery result is not a grant.
 
 **Exceptions** to mandatory commissioning or codebase intelligence evidence need explicit Architect approval with reason, scope and expiry; material product risk escalates to the Product Owner.
 
@@ -67,7 +67,7 @@ GitHub is the durable source of truth for agreed decisions and evidence. FOUNDRY
 
 The Architect generates minimum sufficient project records from actual understanding and evidence under the [product record standard](standards/product-records.md), preserving meaningful uncertainty. A project's own GitHub repository must contain the records required by that standard, including README, Product Vision, Product Backlog and the external software register, before Stage 1 closes. Its project-root PIM records verified project initiation context under the project scaffolding standard. Do not duplicate FOUNDRY governance into project repositories.
 
-The project's `PRODUCT-VISION.md` is its authoritative product-direction document. It is living: The Product Owner owns direction and the Architect maintains architectural coherence. The Orchestrator, PL and specialists may read it and propose amendments but cannot unilaterally change the approved vision. Approved revisions must retain their rationale and approval evidence and be traceable through Git history and this decision authority model.
+The project's `PRODUCT-VISION.md` is its authoritative product-direction document. It is living: the Product Owner owns direction and the Architect maintains architectural coherence. The Orchestrator, PL and specialists may read it and propose amendments but cannot unilaterally change the approved vision. Approved revisions must retain their rationale and approval evidence and be traceable through Git history and this decision authority model.
 
 The Product Backlog is emergent. The Product Owner remains accountable for product priority; the Architect helps refine and critically assess items. Backlog inclusion and definition state do not constitute implementation approval.
 

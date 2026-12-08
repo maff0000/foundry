@@ -10,8 +10,8 @@ For internal development with FOUNDRY and ForgeV2 on **any compatible developmen
 
 ## Set up
 
-1. Take a reviewed FOUNDRY revision. Copy its `ORCHESTRATOR.md` into an empty working directory for the Orchestrator and record the source commit and checksum there. Keep no project notes or memory in it: GitHub is the only project memory.
-2. Start the Orchestrator as root in that directory with `ORCHESTRATOR.md` as its instructions. Confirm it can read the project repository and Issue.
+1. Inspect what already exists and overwrite nothing unread. Take a reviewed FOUNDRY revision. Copy its `ORCHESTRATOR.md` into an empty working directory for the Orchestrator and record the source commit and checksum there. Keep no project notes or memory in it: GitHub is the only project memory.
+2. Start the Orchestrator as root in that directory, with automatic project memory disabled and `ORCHESTRATOR.md` as its instructions. Run the fresh-session recovery test of the [project continuity standard](../standards/project-continuity.md): it recovers the project from GitHub or reports `BLOCKED` (FND-069).
 3. Start each PL from the Orchestrator exactly as ForgeV2’s `plugin/ORCHESTRATOR.md` documents for the root profile.
 
 ## Smoke test
