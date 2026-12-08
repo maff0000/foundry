@@ -2,7 +2,7 @@
 
 **Status: OPTIONAL DESIGN TARGET ONLY. Not implemented, not an active release contract, and not required reading for a fresh FOUNDRY Architect.**
 
-The mandatory FOUNDRY interfaces are the [Orchestrator/PL handoff](../delivery/rogue-handoff.md) and [Work Order contract](../standards/work-order-contract.md). The portable Orchestrator role may be implemented personally by Rogue for Matt. FORGE v1 remains operational in [`maff0000/forge`](https://github.com/maff0000/forge). The separate [`maff0000/forgev2`](https://github.com/maff0000/forgev2) repository contains the inherited v1 baseline at `665b32c991caaace95710abd22af6d4c97eefc3b`, with no v2 functional implementation. V1 has not been altered by this documentation. The former `dell-debian` host was unavailable during Matt's house move; no replacement host is presumed.
+The mandatory FOUNDRY interfaces are the [Orchestrator/PL handoff](../delivery/orchestrator-handoff.md) and [Work Order contract](../standards/work-order-contract.md). FORGE v1 remains operational in [`maff0000/forge`](https://github.com/maff0000/forge). The separate [`maff0000/forgev2`](https://github.com/maff0000/forgev2) repository contains the inherited v1 baseline at `665b32c991caaace95710abd22af6d4c97eefc3b`, with no v2 functional implementation. V1 has not been altered by this documentation. No particular host is presumed.
 
 ## Established ForgeV1 PL capability
 
@@ -25,7 +25,7 @@ The following six role definitions are proposed files for a future ForgeV2 desig
 | `forge-tester` | Independently assess behavior, regression and actual user/browser behavior where relevant | No authoritative code edits or Git/GitHub mutation |
 | `forge-devsecops` | Independently assess security, dependencies/provenance, secrets and trust boundaries | No code edits or Git/GitHub mutation |
 
-The hierarchy is Matt + Architect → Orchestrator (Rogue implementation) → PL → specialists. Agents receive task-specific minimum sufficient context. Independent reviewers can inspect the authoritative WO and standards without inheriting Engineer reasoning as established fact.
+The hierarchy is Product Owner + Architect → Orchestrator → PL → specialists. Agents receive task-specific minimum sufficient context. Independent reviewers can inspect the authoritative WO and standards without inheriting Engineer reasoning as established fact.
 
 ## Proposed per-WO delivery loop
 
@@ -33,7 +33,7 @@ The hierarchy is Matt + Architect → Orchestrator (Rogue implementation) → PL
 2. PL confirms the exact project baseline and isolated, project-correct worktree/branch before dispatch. PL owns Git operations within that WO.
 3. PL dispatches the proposed specialist sequence: Engineer → Auditor → Tester → DevSecOps. Each reviewer returns PASS or FAIL with reason and evidence; an environmental inability to verify is not PASS.
 4. On reviewer FAIL, findings return to Engineer. Engineer alone chooses bounded correction or escalation to the PL. Engineer changes invalidate previous PASS results and require the assurance chain to restart on the new candidate. All final PASS results identify the same unchanged candidate.
-5. PL integrates/tests and returns final delivery evidence or terminal escalation to the Orchestrator, which aggregates status and returns it to the Architect. The Architect performs architectural acceptance; Matt retains product acceptance and material risk authority.
+5. PL integrates/tests and returns final delivery evidence or terminal escalation to the Orchestrator, which aggregates status and returns it to the Architect. The Architect performs architectural acceptance; the Product Owner retains product acceptance and material risk authority.
 
 ### Execution bound and state ownership
 
