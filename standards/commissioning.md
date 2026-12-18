@@ -17,7 +17,7 @@ Every applicable item has an evidence-backed state. Unmet, unassessed, excepted 
 ## New project
 
 1. Establish the project records required by [project scaffolding](project-scaffolding.md).
-2. Establish the [authorised host record](build-host-governance.md), then discover read-only: host, repository and shared infrastructure.
+2. Apply the [build-host governance standard](build-host-governance.md) (an authorised host record only where it requires one), then discover read-only: host, repository and shared infrastructure.
 3. One plan lists every change, its authority and its reversal.
 4. Apply approved changes and verify them.
 5. Establish mandatory foundations before normal implementation. A foundation that needs source or a runtime that does not exist yet is `AWAITING_SOURCE`; the first candidate that creates it cannot be accepted until it is `VERIFIED`.
