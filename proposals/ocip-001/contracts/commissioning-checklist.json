@@ -1,0 +1,932 @@
+{
+ "schema_version": "0.1",
+ "status": "PROPOSED",
+ "sections": {
+  "A": "Host and security",
+  "B": "Repository and agents",
+  "C": "Graphify codebase intelligence",
+  "D": "Observability foundations",
+  "E": "Commissioning acceptance",
+  "F": "Application delivery",
+  "G": "Operational handover",
+  "H": "Estate commissioning (only where applicable)"
+ },
+ "result_states": {
+  "VERIFIED": "the verifier itself observed the required evidence in this run or an unexpired earlier run",
+  "ATTESTED": "a named role confirmed an item that cannot be machine-verified; the evidence reference is mandatory",
+  "NOT_ASSESSED": "no assessment has run; never treated as a pass",
+  "ABSENT": "assessed and not present",
+  "STALE": "previously verified, inputs have since changed",
+  "FAILED": "assessed and does not meet the requirement",
+  "BLOCKED": "cannot be assessed or applied for a named missing authority or prerequisite",
+  "EXCEPTION": "not met; an Architect or Product Owner approval reference, reason and expiry are recorded; never reported as a pass",
+  "AWAITING_SOURCE": "allowed only for items marked deferrable_until_source in a project with no eligible source or runtime; readiness evidence is mandatory; the item becomes due at the first candidate that creates that source or runtime and blocks its acceptance until VERIFIED",
+  "NOT_APPLICABLE": "does not apply, with a recorded reason approved at commissioning acceptance"
+ },
+ "rules": [
+  "A mandatory item passes only as VERIFIED or ATTESTED; EXCEPTION, NOT_APPLICABLE and AWAITING_SOURCE are displayed as themselves, never as a pass.",
+  "An aggregate result is never better than its worst mandatory item.",
+  "Every automated check has a negative control in its own test suite."
+ ],
+ "result_record_fields": [
+  "item_id",
+  "state",
+  "evidence_ref",
+  "evidence_sha256",
+  "explanation",
+  "verifier",
+  "verifier_version",
+  "input_digest",
+  "assessed_utc",
+  "approval_ref"
+ ],
+ "items": [
+  {
+   "id": "A1",
+   "section": "A",
+   "requirement": "Authorised host and environment identified and matched to the executing machine",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "host identity probe compared with the declared target",
+   "capability": "host.identity",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "A2",
+   "section": "A",
+   "requirement": "Installation and delivery permissions verified for each acting identity",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "both",
+   "evidence_required": "per-identity capability probe including a negative case",
+   "capability": "host.authority",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "A3",
+   "section": "A",
+   "requirement": "Existing shared infrastructure discovered before any installation",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "discovery inventory with search scope stated",
+   "capability": "host.discovery",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "A4",
+   "section": "A",
+   "requirement": "Dependency versions match the approved lock by digest",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "digest comparison",
+   "capability": "host.deps",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "A5",
+   "section": "A",
+   "requirement": "External software and licences reviewed and registered",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "register entry with approver",
+   "capability": "repo.register",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "A6",
+   "section": "A",
+   "requirement": "Secret handling verified: no secret in repository, manifest, graph, logs or evidence",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "secret scan of each artifact class with a seeded positive control",
+   "capability": "repo.secrets",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "A7",
+   "section": "A",
+   "requirement": "Project, tenant and environment isolation verified",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "both",
+   "evidence_required": "negative access probe from the execution identity",
+   "capability": "host.isolation",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "A8",
+   "section": "A",
+   "requirement": "Existing security controls and hooks unchanged by commissioning",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "before/after digest of hooks, settings and engine files",
+   "capability": "repo.protect",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "B1",
+   "section": "B",
+   "requirement": "Repository identity and immutable baseline verified",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "origin slug and base SHA",
+   "capability": "repo.identity",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "B2",
+   "section": "B",
+   "requirement": "Canonical checkout and worktree topology verified",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "path and worktree listing",
+   "capability": "repo.topology",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "B3",
+   "section": "B",
+   "requirement": "Git hooks and protections inventoried, including core.hooksPath",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "hook inventory with digests",
+   "capability": "repo.protect",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "B4",
+   "section": "B",
+   "requirement": "Claude Code skills and session instructions installed without overwriting project files",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "managed-block digest",
+   "capability": "agent.skills",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "B5",
+   "section": "B",
+   "requirement": "Foundry revision and ForgeV2 engine revision recorded and compatible",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "engine and framework SHAs",
+   "capability": "engine.compat",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "B6",
+   "section": "B",
+   "requirement": "Specialist access proven from the real sandboxed execution context",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "dispatch-context probe output",
+   "capability": "agent.access",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "C1",
+   "section": "C",
+   "requirement": "Approved Graphify release discovered or installed, verified by digest",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "version and artifact digests",
+   "capability": "graph.install",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "C2",
+   "section": "C",
+   "requirement": "Exclusions configured, including secrets and generated output",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "config digest and seeded excluded files absent from graph",
+   "capability": "graph.config",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "C3",
+   "section": "C",
+   "requirement": "Graph initialised from eligible source and recorded with provenance",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "snapshot provenance or readiness record",
+   "capability": "graph.init",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "C4",
+   "section": "C",
+   "requirement": "Automatic source updates proven through the real delivery lifecycle",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "lifecycle test log",
+   "capability": "graph.lifecycle",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "C5",
+   "section": "C",
+   "requirement": "Semantic documentation freshness tracked separately from code freshness",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "separate semantic provenance record, or EXCEPTION when the semantic pass is not authorised",
+   "capability": "graph.semantic",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "C6",
+   "section": "C",
+   "requirement": "Branch and worktree isolation proven",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "concurrent worktree test",
+   "capability": "graph.lifecycle",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "C7",
+   "section": "C",
+   "requirement": "Stale or invalid intelligence is refused or labelled, with provenance",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "negative control",
+   "capability": "graph.verify",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "C8",
+   "section": "C",
+   "requirement": "Interrupted update recovers without presenting partial output",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "kill-during-build test",
+   "capability": "graph.recover",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "C9",
+   "section": "C",
+   "requirement": "Authorised graph queries answered from each permitted context",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "query transcript",
+   "capability": "graph.query",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "D1",
+   "section": "D",
+   "requirement": "Application and service identities established",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "manifest validation",
+   "capability": "obs.identity",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "D2",
+   "section": "D",
+   "requirement": "Structured logging convention applied",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "sample events validated against the field contract",
+   "capability": "obs.logs",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "D3",
+   "section": "D",
+   "requirement": "Graylog connectivity verified where a Graylog target is authorised",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "input reachability from the shipper context",
+   "capability": "obs.graylog",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "D4",
+   "section": "D",
+   "requirement": "A real uniquely marked event is ingested and retrieved by query",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "marker round trip",
+   "capability": "obs.graylog",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "D5",
+   "section": "D",
+   "requirement": "OpenTelemetry semantic conventions version pinned and applied",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "attribute check",
+   "capability": "obs.otel",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "D6",
+   "section": "D",
+   "requirement": "Metrics collected from the running component",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "query result for a declared metric",
+   "capability": "obs.metrics",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "D7",
+   "section": "D",
+   "requirement": "Functional health requirements defined per component",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "manifest functional entries",
+   "capability": "obs.health",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "D8",
+   "section": "D",
+   "requirement": "Deployed revision attributable from the running system",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "revision attestation matched to a commit",
+   "capability": "obs.revision",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "D9",
+   "section": "D",
+   "requirement": "Redaction, access control and retention defined and redaction tested",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "both",
+   "evidence_required": "seeded secret absent from stored events; retention setting",
+   "capability": "obs.redaction",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "D10",
+   "section": "D",
+   "requirement": "Deterministic alerting requirements defined",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "alert rule list or rationale",
+   "capability": "obs.alerts",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "D11",
+   "section": "D",
+   "requirement": "Application runs correctly with all telemetry infrastructure unavailable",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "outage test",
+   "capability": "obs.independence",
+   "deferrable_until_source": true
+  },
+  {
+   "id": "E1",
+   "section": "E",
+   "requirement": "Real integration function proven (not mocks)",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "evidence from checks C and D",
+   "capability": "core.evidence",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "E2",
+   "section": "E",
+   "requirement": "Second run makes no change",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "empty change journal and equal digests",
+   "capability": "core.idempotency",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "E3",
+   "section": "E",
+   "requirement": "Interruption and recovery proven",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "fault-injected run",
+   "capability": "core.journal",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "E4",
+   "section": "E",
+   "requirement": "Capability states recorded",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "commissioning record",
+   "capability": "core.state",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "E5",
+   "section": "E",
+   "requirement": "Installation and configuration identities recorded",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "digests",
+   "capability": "core.state",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "E6",
+   "section": "E",
+   "requirement": "Unresolved risks and limitations recorded",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "record section",
+   "capability": "core.state",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "E7",
+   "section": "E",
+   "requirement": "Documentation complete for what was installed",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "document list",
+   "capability": "core.docs",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "E8",
+   "section": "E",
+   "requirement": "Commissioning accepted by the applicable authority",
+   "applies_to": [
+    "new",
+    "existing"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "approval reference to exact record digest",
+   "capability": "core.accept",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "F1",
+   "section": "F",
+   "requirement": "Graph maintained automatically for the delivered candidate",
+   "applies_to": [
+    "delivery"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "snapshot for candidate SHA",
+   "capability": "graph.lifecycle",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "F2",
+   "section": "F",
+   "requirement": "Changed components instrumented",
+   "applies_to": [
+    "delivery"
+   ],
+   "mandatory": true,
+   "verification": "both",
+   "evidence_required": "reviewer verdict against the field contract",
+   "capability": "obs.delivery",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "F3",
+   "section": "F",
+   "requirement": "Meaningful error paths tested",
+   "applies_to": [
+    "delivery"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "test evidence",
+   "capability": "obs.delivery",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "F4",
+   "section": "F",
+   "requirement": "Functional health tested, including its failing state",
+   "applies_to": [
+    "delivery"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "positive and negative control",
+   "capability": "obs.delivery",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "F5",
+   "section": "F",
+   "requirement": "Operational evidence observed in a running candidate",
+   "applies_to": [
+    "delivery"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "retrieved events and metrics",
+   "capability": "obs.delivery",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "F6",
+   "section": "F",
+   "requirement": "Operations manifest updated and valid",
+   "applies_to": [
+    "delivery"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "schema and consistency check on the candidate",
+   "capability": "manifest.gate",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "F7",
+   "section": "F",
+   "requirement": "Independent assurance verifies observability",
+   "applies_to": [
+    "delivery"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "reviewer verdicts",
+   "capability": "obs.delivery",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "G1",
+   "section": "G",
+   "requirement": "Deployed application identity verified",
+   "applies_to": [
+    "handover"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "revision attestation",
+   "capability": "handover.identity",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "G2",
+   "section": "G",
+   "requirement": "Graph for the deployed revision published to the operator",
+   "applies_to": [
+    "handover"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "snapshot provenance",
+   "capability": "handover.graph",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "G3",
+   "section": "G",
+   "requirement": "Operational runbooks complete and exercised",
+   "applies_to": [
+    "handover"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "exercise record",
+   "capability": "handover.docs",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "G4",
+   "section": "G",
+   "requirement": "Logging and metrics verified in the operating environment",
+   "applies_to": [
+    "handover"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "round trip",
+   "capability": "handover.obs",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "G5",
+   "section": "G",
+   "requirement": "Operational thresholds configured",
+   "applies_to": [
+    "handover"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "rules",
+   "capability": "handover.alerts",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "G6",
+   "section": "G",
+   "requirement": "VIRGIL commissioned",
+   "applies_to": [
+    "handover"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "doctor output",
+   "capability": "virgil.install",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "G7",
+   "section": "G",
+   "requirement": "Read-only diagnostic permissions technically enforced, with rejected mutations",
+   "applies_to": [
+    "handover"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "negative tests from the VIRGIL identity",
+   "capability": "virgil.enforce",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "G8",
+   "section": "G",
+   "requirement": "Model-provider data egress authorised or disabled",
+   "applies_to": [
+    "handover"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "data owner decision matching the manifest",
+   "capability": "virgil.egress",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "G9",
+   "section": "G",
+   "requirement": "Operational acceptance evidence recorded",
+   "applies_to": [
+    "handover"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "approval reference",
+   "capability": "handover.accept",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "H1",
+   "section": "H",
+   "requirement": "Approved applications discovered for one customer scope",
+   "applies_to": [
+    "estate"
+   ],
+   "mandatory": true,
+   "verification": "attested",
+   "evidence_required": "approved list",
+   "capability": "estate.register",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "H2",
+   "section": "H",
+   "requirement": "Manifests and graph provenance registered without rebuilding other applications",
+   "applies_to": [
+    "estate"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "registry diff",
+   "capability": "estate.register",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "H3",
+   "section": "H",
+   "requirement": "Declared dependencies identified and classed",
+   "applies_to": [
+    "estate"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "relationship report",
+   "capability": "estate.relate",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "H4",
+   "section": "H",
+   "requirement": "Actual interfaces verified, with runtime observation distinguished",
+   "applies_to": [
+    "estate"
+   ],
+   "mandatory": true,
+   "verification": "both",
+   "evidence_required": "observed evidence",
+   "capability": "estate.verify",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "H5",
+   "section": "H",
+   "requirement": "Customer-scoped access established and cross-scope access rejected",
+   "applies_to": [
+    "estate"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "negative test",
+   "capability": "estate.scope",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "H6",
+   "section": "H",
+   "requirement": "Cross-application fault investigation proven",
+   "applies_to": [
+    "estate"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "OFR from two test applications",
+   "capability": "estate.verify",
+   "deferrable_until_source": false
+  },
+  {
+   "id": "H7",
+   "section": "H",
+   "requirement": "Missing and uncertain relationships recorded",
+   "applies_to": [
+    "estate"
+   ],
+   "mandatory": true,
+   "verification": "automated",
+   "evidence_required": "unknowns report",
+   "capability": "estate.relate",
+   "deferrable_until_source": false
+  }
+ ]
+}
