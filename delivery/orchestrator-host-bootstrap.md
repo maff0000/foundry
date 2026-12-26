@@ -20,4 +20,4 @@ Run one synthetic Work Order on a disposable repository with no customer data an
 
 ## Limits
 
-One operating-system identity is not technical separation between agents. Root-written records are not tamper-proof, and a root process can change the installed engine. The specialist sandbox is the only technical restriction; a specialist can read everything root can outside root’s home, Claude configuration and ForgeV2 state. The root profile is not verified on a machine until its smoke test and the sandbox check have passed there.
+One operating-system identity is not technical separation between agents. Root-written records are not tamper-proof, and a root process can change the installed engine. The specialist sandbox is the only technical restriction; a specialist can read everything root can outside root’s home, Claude configuration and ForgeV2 state. Specialist processes still use the shared Claude configuration: writes to it are measured, not isolated (FND-073). The root profile is not verified on a machine until its smoke test and the sandbox check have passed there.

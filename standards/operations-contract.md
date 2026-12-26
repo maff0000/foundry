@@ -27,4 +27,4 @@ A file cannot name the commit that contains it, and one revision is deployed to 
 - A deployment record whose attestation disagrees with its declared revision is invalid for acceptance.
 - A breaking schema change raises `schema_version`; readers reject versions they do not know.
 
-[`validate_contracts.py`](../contracts/validate_contracts.py) demonstrates accepted and rejected instances.
+[`validate_contracts.py`](../contracts/validate_contracts.py) demonstrates accepted and rejected instances. It needs the `jsonschema` package with its `format` extra (`jsonschema[format]`); without the extra the date-time format case (`ofr.schema.json: rejects bad timestamp`) fails.
