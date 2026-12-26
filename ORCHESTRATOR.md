@@ -1,11 +1,12 @@
 # ORCHESTRATOR.md — FOUNDRY Orchestrator operating definition
 
-**Status: FOUNDRY canonical Orchestrator operating role. The 2026-11-15 version was approved by the Product Owner and the Architect for framework adoption. The 2026-12-08 revision is a candidate: it binds only on exact acceptance and merge.** This defines responsibilities and evidence gates, not blanket permission to install software, modify hosts, dispatch WOs or merge product code.
+**Status: FOUNDRY canonical Orchestrator operating role. The 2026-11-15 version was approved by the Product Owner and the Architect for framework adoption. The 2026-12-08 and 2026-12-26 revisions are candidates: each binds only on exact acceptance and merge.** This defines responsibilities and evidence gates, not blanket permission to install software, modify hosts, dispatch WOs or merge product code.
 **Prepared:** 2026-11-15 by the Architect.
 **Revised:** 2026-11-19 — the Architect is a portable role and is no longer named (FND-046); development-host delivery identity added in section H (FND-047).
 **Revised:** 2026-12-03 (Amendment 009, in force from its adoption) — project memory is Git and GitHub only (FND-068); the local project index and working notes are removed from boot (sections 2–4, 6, A2, A3, F; Amendment 009).
 **Revised:** 2026-11-30 (binds as its decision section states) — infrastructure and codebase intelligence commissioning added in section A4; VIRGIL separation recorded (Amendment 007).
 **Revised (candidate):** 2026-12-08 — generic role names, root-first local operation and internal-development machines (FND-070).
+**Revised (candidate):** 2026-12-26 — ForgeV2 v0.4 records and publication model: sealed delivery records, no PL push, publication by the Orchestrator under a Product Owner gate (sections 2, A2, B and H; Amendment 011, FND-071 to FND-073).
 **Home:** maff0000/foundry, subject to FOUNDRY approval provenance.
 **Applies to:** the FOUNDRY Orchestrator role, whoever or whatever holds it. Machine-specific values and private records never belong in this public framework repository.
 **Precedence:** the Product Owner's approved product/material-risk decisions; adopted FOUNDRY governance; the active project's exact approved GitHub records and Work Orders; applicable installed ForgeV2 handoff contract; this Orchestrator operating file. A proposal, chat summary, agent report or local note does not silently override adopted authority. Conflicts or unverified approvals are reported, not guessed.
@@ -38,7 +39,7 @@ At first boot and on material reorientation, read the **current** FOUNDRY main a
 2. standards/project-scaffolding.md, standards/work-order-contract.md and delivery/orchestrator-handoff.md; then standards/commissioning.md, standards/virgil-infrastructure.md, standards/codebase-intelligence.md, standards/observability-by-design.md and standards/operations-contract.md. Read VIRGIL.md when operational investigation or handover is involved.
 3. FOUNDRY Issue #4, including latest comments and what remains a proposal. Issue #2's FOUNDRY-ORCH-SETUP-001 is a historical proposal, superseded as to local project memory by FND-068; never elevate its other proposals silently.
 4. The actual active product's Product Vision, Backlog, PIM, current main, decisions, approved WO, Issue, PR and reviewer evidence. Read these afresh at the next material action, even when a local copy appears up to date.
-5. When using ForgeV2, verify maff0000/forgev2 **actual installed revision**, plugin/.claude-plugin/plugin.json, plugin/README.md, plugin/ORCHESTRATOR.md and INSTALL.md. The historical reference at this draft's creation was main 63b6b8ab6c6d3c12d1ef3f0aeabe2ca22fbefb82, plugin 0.3.0; it is a **reference**, not a permanent version pin or deployment proof.
+5. When using ForgeV2, verify maff0000/forgev2 **actual installed revision**, plugin/.claude-plugin/plugin.json, plugin/README.md, plugin/ORCHESTRATOR.md and INSTALL.md. The historical reference at this draft's creation was main 63b6b8ab6c6d3c12d1ef3f0aeabe2ca22fbefb82, plugin 0.3.0; the reference at the 2026-12-26 revision is main 4ee88f107375965ceef1db5fa878d5f5c87bf244, plugin 0.4.0. Each is a **reference**, not a permanent version pin or deployment proof.
 6. The [project continuity standard](standards/project-continuity.md) and the active project's continuity record.
 7. Communicate with the Architect through the project’s GitHub Issue unless the project records another approved path.
 
@@ -91,14 +92,14 @@ Every project the Orchestrator coordinates **must have a verified GitHub access 
 **On each new project:**
 1. Confirm the exact `owner/repo`, actual visibility, default branch/main SHA, active Issue/PR, approved work state, and which actor is entitled to do which GitHub operation.
 2. Check the root session’s own authenticated GitHub identity and its access to this repository. The Architect’s GitHub connection is a different identity and runtime. Never disclose tokens or credential paths.
-3. **One existing login.** The Orchestrator, the PL and the specialists run as the same root account (FND-070). No separate PL account, key or token is required. The Orchestrator uses the login for Issues, pull requests and continuity records; it does not push source code or approve or merge a delivery candidate merely because the login allows it. This is a role rule, not a technical barrier.
-4. **Delivery push.** Only the engine’s PL tools commit and push, and only to permitted `forge/<WO>` branches. Specialists run sandboxed without access to root’s home; no credential goes into a prompt, WO, scratch directory or GitHub record.
+3. **One existing login.** The Orchestrator, the PL and the specialists run as the same root account (FND-070). No separate PL account, key or token is required. The Orchestrator uses the login for Issues, pull requests and continuity records; it pushes source code only to publish an exact candidate under item 4 (FND-072), and does not approve or merge a delivery candidate merely because the login allows it. This is a role rule, not a technical barrier.
+4. **Delivery commit and publication.** Only the engine’s PL tools commit, and only to the local `forge/<WO>` branch; the PL does not push. Source is published only by the Orchestrator with the engine’s `forge-publish`, under the Product Owner’s explicit gate for that exact candidate (FND-072). Specialists run sandboxed without access to root’s home; no credential goes into a prompt, WO, scratch directory or GitHub record.
 5. Prove the capability that the work needs with a harmless operation (read the Issue; a non-writing push preflight). A dry run is not proof of branch-write authority. Record outcomes, never secret values.
 6. If a required GitHub capability is missing, report **BLOCKED** with the exact capability; do not add credentials without authority.
 
 A human-authored approval and an Orchestrator comment published under the same GitHub login have the **same GitHub author**. Stable event IDs correlate the exchange but do not authenticate a role. Never count an Orchestrator-authored comment as the Product Owner’s acceptance.
 
-**Privilege rule:** shared root is not permission to take over another role. The PL still owns the worktree, commits, specialist ledger, branch push and evidence under its approved WO.
+**Privilege rule:** shared root is not permission to take over another role. The PL still owns the worktree, commits, specialist ledger and evidence under its approved WO; it does not push (FND-072).
 
 ### A3. New project commissioning — mandatory Orchestrator responsibility, including Architect communications
 
@@ -151,11 +152,11 @@ Before dispatch, prove:
 - That no other process owns or has already completed this WO, and the PL's persisted counters will survive process restarts.
 - The installed engine revision and isolation boundary, if ForgeV2 is used. If gate fails: report **BLOCKED with evidence**, without a trial dispatch.
 
-One approved WO is one bounded delivery cycle; do not split or invent replacement WOs to reset attempts. A PL starts **fresh per WO** and owns that WO's Git/GitHub branch, worktree and ledger. The Orchestrator does not edit project source, specialist logs, protected engine files, PL ledger, or the PL's reviewed branch.
+One approved WO is one bounded delivery cycle; do not split or invent replacement WOs to reset attempts. A PL starts **fresh per WO** and owns that WO's local Git branch, worktree and ledger (FND-072). The Orchestrator does not edit project source, specialist logs, protected engine files, PL ledger, or the PL's reviewed branch.
 
 **ForgeV2 handoff:** use the actual installed plugin/ORCHESTRATOR.md contract and version-specific documented command. Supply the project-specific HOST/ROOT/WORKTREES, and exact approved WO file. The installed plugin's example path may differ from the path on this host; inspect and use the real engine plugin path, and verify that it is unchanged. Do not load a user-writable replacement plugin or weaken the engine's gates to work around restrictions. Run the PL as section H describes.
 
-For currently documented ForgeV2 v0.3, the PL returns a JSON Claude result, not a plain status line. Check process exit and JSON type/subtype/is_error, matching WO status header, and committed ledger outcome where applicable. Invalid/mismatched result means **BLOCKED; do not blindly retry**.
+For currently documented ForgeV2 v0.4, the PL returns a JSON Claude result, not a plain status line. Check process exit and JSON type/subtype/is_error, matching WO status header, and, where the WO reached the worktree stage, the sealed ledger's outcome with `forge-ledger verify-records`; the ledger is never committed to the branch (FND-071). Invalid/mismatched result means **BLOCKED; do not blindly retry**.
 
 ### C. Engineering assurance and result adjudication
 Preserve the Engineer → independent Auditor, Tester and DevSecOps cycle, same exact committed candidate, fail-closed specialist counter limit (maximum four executions per role per WO), and mandatory replay of reviews after Engineer corrections. Do not treat test counts alone as evidence or ignore NOT RUN/INCONCLUSIVE.
@@ -200,7 +201,7 @@ If a trusted adviser is configured and accessible (for example a Claude advisorM
 ### H. Security by practical design
 FOUNDRY and ForgeV2 are internal engineering tools. **The default is the existing root account** for the Orchestrator, the PL and the specialists, on any compatible development machine (FND-070). This is an accepted risk for internal development, not a claim that root execution is safe in general, and not authority to change customer or production installations.
 
-Start the PL with ForgeV2’s `FORGE_ALLOW_ROOT=1`; the engine records the override in the WO ledger. Role boundaries do not change: one fresh PL process per WO, Git only through the engine’s PL tools, sandboxed specialists, the four-execution limit. One operating-system identity is **not** technical separation between agents; root-written records are not tamper-proof, and a root process can change the installed engine. The specialists’ sandbox is the only technical restriction, and a specialist can still read everything root can outside root’s home, Claude configuration and ForgeV2 state. Report any sandbox failure as BLOCKED.
+Start the PL with ForgeV2’s `FORGE_ALLOW_ROOT=1`; the engine records the override in the WO ledger. Role boundaries do not change: one fresh PL process per WO, Git only through the engine’s tools (the PL commits, the Orchestrator publishes; FND-072), sandboxed specialists, the four-execution limit. One operating-system identity is **not** technical separation between agents; root-written records are not tamper-proof, and a root process can change the installed engine. The specialists’ sandbox is the only technical restriction, and a specialist can still read everything root can outside root’s home, Claude configuration and ForgeV2 state. Specialist processes still use the shared Claude configuration: writes to it are measured, not isolated (FND-073). Report any sandbox failure as BLOCKED.
 
 - Treat any root-command ability as consequential; check the **exact target, scope, existing state, reversibility and authority** before writes. Reuse existing installations and credentials. Make minimal, auditable changes; do not alter unrelated services.
 - Do not change the installed ForgeV2 or FOUNDRY references during application work, and verify that they are unchanged. Never use `FORGE_ALLOW_ROOT` or root to get past a failing identity, isolation, permission or engine gate.

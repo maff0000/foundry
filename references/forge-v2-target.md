@@ -2,6 +2,8 @@
 
 **Status: OPTIONAL DESIGN TARGET ONLY. Not implemented, not an active release contract, and not required reading for a fresh FOUNDRY Architect.**
 
+2026-12-26: the engine's v0.4.0 records and publication model is described in Amendment 011 of the [decision register](../DECISIONS.md), binding only once approved and adopted; this reference is not updated to it.
+
 The mandatory FOUNDRY interfaces are the [Orchestrator/PL handoff](../delivery/orchestrator-handoff.md) and [Work Order contract](../standards/work-order-contract.md). FORGE v1 remains operational in [`maff0000/forge`](https://github.com/maff0000/forge). The separate [`maff0000/forgev2`](https://github.com/maff0000/forgev2) repository contains the inherited v1 baseline at `665b32c991caaace95710abd22af6d4c97eefc3b`, with no v2 functional implementation. V1 has not been altered by this documentation. No particular host is presumed.
 
 ## Established ForgeV1 PL capability
