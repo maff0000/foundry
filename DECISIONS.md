@@ -160,6 +160,14 @@ Proposed under OCIP-001 on 26 December 2026. In force only when approved by the 
 
 Earlier rows keep their wording as the record of what was agreed at the time; they are superseded only to the extent stated.
 
+## Amendment 012 — Rogue, the orchestration agent and fixed Work Orders
+
+Product Owner direction, 1 January 2027, given in conversation and recorded here by the Product Owner's agent at his request. His words: "github is the source of truth. Rogue Orchestrates the other agents. those agents have boundaries defined by rogue and fixed WO for delivery", corrected by him the same day: "actually, Rogue manages the Orchestration agent".
+
+| ID | Decision |
+| --- | --- |
+| FND-074 | **Chain of work and boundaries.** (1) GitHub is the source of truth; FND-002 and FND-068 already say so and stand. (2) Rogue manages the orchestration agent, and the orchestration agent coordinates the delivery agents (Engineer, Auditor, Tester, DevSecOps). The chain is Product Owner → Rogue → orchestration agent → delivery agents. (3) Rogue defines the boundaries of the agents under him: what each may do, read, change and decide. No agent widens its own. (4) Delivery is made only against a fixed Work Order: an exact version in the project's GitHub repository that does not change while it is being delivered. A change is a new version, never an edit under way. **Supersedes, to that extent only:** FND-006, FND-011, FND-032 and FND-040 where they make Rogue the Orchestrator role itself, and FND-070 where it keeps the name Rogue out of an active definition. **Not settled by this row:** whether the orchestration agent also takes over the Project Lead's duties for a Work Order, how the Architect's duties fall between the Product Owner and Rogue, and the publication gate of FND-070 and FND-072. Until those are recorded, the existing rows apply to them. `AGENTS.md`, `GOVERNANCE.md`, `ORCHESTRATOR.md` and the standards still describe the earlier chain; where they differ from points (1) to (4), this row governs. |
+
 ## Deferred framework design
 
 The following are intentionally undecided mechanisms, not permission to invent defaults:
